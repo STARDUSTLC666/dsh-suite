@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.15.2 (2026-11-28)
+
+- 演示文稿插件升级到 1.1.2，可直接从总览删除单页并撤销。
+- Update the PPT workbench to 1.1.2 for per-slide deletion and undo in the overview.
+
 ## 0.15.1 (2026-11-28)
 
 - 升级日历至 0.21.8、HyperFrames 至 0.14.6、Remotion 至 0.13.6，包含窄屏工具栏修复和 HyperFrames 中文视频导出修复。
