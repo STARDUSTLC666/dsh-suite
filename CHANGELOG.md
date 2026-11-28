@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.15.3 (2026-11-29)
+
+- 演示文稿插件升级至 1.1.3，修复幻灯片总览中删除图标的对齐。
+- Update the PPT plugin to 1.1.3 to align the delete icon in the slide overview.
+
 ## 0.15.2 (2026-11-28)
 
 - 演示文稿插件升级到 1.1.2，可直接从总览删除单页并撤销。

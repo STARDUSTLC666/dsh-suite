@@ -45,8 +45,8 @@ importers:
         specifier: 0.6.25
         version: 0.6.25
       dsh-ppt:
-        specifier: 1.1.2
-        version: 1.1.2
+        specifier: 1.1.3
+        version: 1.1.3
       dsh-remotion:
         specifier: 0.13.6
         version: 0.13.6
@@ -330,8 +330,8 @@ packages:
     resolution: {integrity: sha512-YEGfd6f8Wq2UNo2d14pqaj8KtVLlzEUsF/n5Tgz8XtTvdsA6xXLcjy6Fy5iwhvV31NiX2yjMA4dS74VTnBxmgA==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  dsh-ppt@1.1.2:
-    resolution: {integrity: sha512-Hsr6b9LF3B+0s6hFYFDBmXfGF8yxCbynAM0O+6lYBgzaVdSAOBzxLHFZzOI5ieG4c0iPg56mL+KhPMdDdinbGw==}
+  dsh-ppt@1.1.3:
+    resolution: {integrity: sha512-dHR9ekrM6yTR1bY+uulFjDgH32474Lr3LmPmk5Iy96/t0iUhC2VfIZVpEIYhjaFQwtvnlYd1bWlUAic9QiFNCw==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
     peerDependencies:
       '@deepseek-ai/libreoffice-kit': 0.1.5 || 0.2.3
@@ -1050,7 +1050,7 @@ snapshots:
     dependencies:
       '@stardustlc/dsh-updates': 0.2.11
 
-  dsh-ppt@1.1.2:
+  dsh-ppt@1.1.3:
     dependencies:
       '@office-kit/pptx': 0.21.0
       '@stardustlc/dsh-updates': 0.2.11
