@@ -15,8 +15,8 @@ importers:
         specifier: 0.20.1
         version: 0.20.1
       dsh-calendar:
-        specifier: 0.21.7
-        version: 0.21.7
+        specifier: 0.21.8
+        version: 0.21.8
       dsh-cite:
         specifier: 0.13.2
         version: 0.13.2
@@ -39,8 +39,8 @@ importers:
         specifier: 0.5.3
         version: 0.5.3
       dsh-hyperframes:
-        specifier: 0.14.5
-        version: 0.14.5
+        specifier: 0.14.6
+        version: 0.14.6
       dsh-minimal-ptc:
         specifier: 0.6.25
         version: 0.6.25
@@ -48,8 +48,8 @@ importers:
         specifier: 1.1.1
         version: 1.1.1
       dsh-remotion:
-        specifier: 0.13.5
-        version: 0.13.5
+        specifier: 0.13.6
+        version: 0.13.6
       dsh-rss:
         specifier: 0.13.0
         version: 0.13.0
@@ -290,8 +290,8 @@ packages:
     resolution: {integrity: sha512-qI4JLRKnSzqFqr7hAlS5xQDusBCjKSEG4t4+7aNrIQMHBcsC2TGEhuyABJdYkgSewL57PNLYEiibY2iPKhKpaA==}
     engines: {node: '>=20.19.0'}
 
-  dsh-calendar@0.21.7:
-    resolution: {integrity: sha512-HHoR5VpEGRjc72n+KVVOkFx48CgBo4B22l/COk72NZXMInwRsaoHgsqOxF5U0sdKf+I/1d++/2ZT6zjU9t65cA==}
+  dsh-calendar@0.21.8:
+    resolution: {integrity: sha512-iCWe23Gov8CB8X8Xq8f4JzZNuWfJVYBRd04hRkmW6YqHT45IqY2I6Vka3rZzX3vZWuT8XY7R8b8KbPMJU5uNnw==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
   dsh-cite@0.13.2:
@@ -322,8 +322,8 @@ packages:
     resolution: {integrity: sha512-6jdrq/G/ndkJEhQTbP575s6j7AK2ruV0stY0nZvcmXnyy/FP7X7GgSV3ygyH6JK2qitQsUOp42IlfYbnnHy9ZA==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  dsh-hyperframes@0.14.5:
-    resolution: {integrity: sha512-RFduTf6Yef0elSHK1p1Cwi2Q8vmTnOKg8WOJ5MJ25HrUXnF/LwI1HQLjVL0MGhuqmkY0joSd5YbB9f5D7eYurg==}
+  dsh-hyperframes@0.14.6:
+    resolution: {integrity: sha512-tUX/BsWYPu4OfPiGiIj3p6XT93TqJK1di4yzfc6eS+HzmpN+j+VFtXupLnJS2uBVtCIY3+Pw/DpBmBi+560MmQ==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
   dsh-minimal-ptc@0.6.25:
@@ -339,8 +339,8 @@ packages:
       '@deepseek-ai/libreoffice-kit':
         optional: true
 
-  dsh-remotion@0.13.5:
-    resolution: {integrity: sha512-1y77uc37OOBqGPcYye10hJxcEAttAgvRNBik7EV1aE0yHAvEZ587hsGWbWNP73107b3r1BeD9L8pUkWp1RYk5Q==}
+  dsh-remotion@0.13.6:
+    resolution: {integrity: sha512-7oM10z4nACZ2y8z4k1A4GfYZr+gb/ouWpfb55inl7QRt8Cbltk9vezE6n71cmNgGam7AEc+3O5pthyKZmTN+sA==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
   dsh-rss@0.13.0:
@@ -974,7 +974,7 @@ snapshots:
       domelementtype: 3.0.0
       domhandler: 6.0.1
 
-  dsh-calendar@0.21.7:
+  dsh-calendar@0.21.8:
     dependencies:
       '@deepseek-ai/schemastery': 3.18.3
       '@stardustlc/dsh-updates': 0.2.11
@@ -1039,7 +1039,7 @@ snapshots:
       '@stardustlc/dsh-updates': 0.2.11
       proper-lockfile: 4.1.2
 
-  dsh-hyperframes@0.14.5:
+  dsh-hyperframes@0.14.6:
     dependencies:
       '@stardustlc/dsh-updates': 0.2.11
       fflate: 0.8.3
@@ -1058,7 +1058,7 @@ snapshots:
       fflate: 0.8.3
       jsep: 1.4.0
 
-  dsh-remotion@0.13.5:
+  dsh-remotion@0.13.6:
     dependencies:
       '@stardustlc/dsh-updates': 0.2.11
       fflate: 0.8.3

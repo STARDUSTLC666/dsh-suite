@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.15.1 (2026-11-28)
+
+- 升级日历至 0.21.8、HyperFrames 至 0.14.6、Remotion 至 0.13.6，包含窄屏工具栏修复和 HyperFrames 中文视频导出修复。
+- Update Calendar to 0.21.8, HyperFrames to 0.14.6 and Remotion to 0.13.6 for narrow-screen controls and Chinese video export in HyperFrames.
+
 ## 0.15.0 (2026-11-28)
 
 - 同步 18 个内置组件。RSS 支持逐源 SOCKS5 代理，Slack 可由新收件消息唤醒指定任务，Voice 保留长文分段边界的完整字符，FFmpeg 修正无效平均帧率的回退。
