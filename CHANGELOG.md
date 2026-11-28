@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.15.4 (2026-11-29)
+
+- 演示文稿插件升级到 1.1.4，可在 Harness 对话中将 LaTeX 论文或 Beamer 课件转成可编辑的 PPT。
+- Update the PPT plugin to 1.1.4 for conversation-based LaTeX paper and Beamer import.
+
 ## 0.15.3 (2026-11-29)
 
 - 演示文稿插件升级至 1.1.3，修复幻灯片总览中删除图标的对齐。
