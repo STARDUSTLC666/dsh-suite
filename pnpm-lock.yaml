@@ -15,8 +15,8 @@ importers:
         specifier: 0.20.1
         version: 0.20.1
       dsh-calendar:
-        specifier: 0.21.8
-        version: 0.21.8
+        specifier: 0.21.9
+        version: 0.21.9
       dsh-cite:
         specifier: 0.13.2
         version: 0.13.2
@@ -294,8 +294,8 @@ packages:
     resolution: {integrity: sha512-qI4JLRKnSzqFqr7hAlS5xQDusBCjKSEG4t4+7aNrIQMHBcsC2TGEhuyABJdYkgSewL57PNLYEiibY2iPKhKpaA==}
     engines: {node: '>=20.19.0'}
 
-  dsh-calendar@0.21.8:
-    resolution: {integrity: sha512-iCWe23Gov8CB8X8Xq8f4JzZNuWfJVYBRd04hRkmW6YqHT45IqY2I6Vka3rZzX3vZWuT8XY7R8b8KbPMJU5uNnw==}
+  dsh-calendar@0.21.9:
+    resolution: {integrity: sha512-dAQfyS7WtIoRADsc2A1G1ed0e+6Brs1K2iIdeQFxcTpBFYpjgDF5lmBGE6Vf0NT7sy9JENPdjtd8oMm2EgU6dA==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
   dsh-cite@0.13.2:
@@ -988,7 +988,7 @@ snapshots:
       domelementtype: 3.0.0
       domhandler: 6.0.1
 
-  dsh-calendar@0.21.8:
+  dsh-calendar@0.21.9:
     dependencies:
       '@deepseek-ai/schemastery': 3.18.3
       '@stardustlc/dsh-updates': 0.2.11

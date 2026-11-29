@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.15.5 (2026-11-29)
+
+- 日历插件升级至 0.21.9。管理员可以用密码文件配置 CalDAV，轮换文件后下次访问日历即生效。
+- Update Calendar to 0.21.9 for file-backed CalDAV passwords and credential rotation on the next calendar request.
+
 ## 0.15.4 (2026-11-29)
 
 - 演示文稿插件升级到 1.1.4，可在 Harness 对话中将 LaTeX 论文或 Beamer 课件转成可编辑的 PPT。
