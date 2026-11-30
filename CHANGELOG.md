@@ -1,5 +1,11 @@
 # 更新记录
 
+## 0.15.8 (2026-11-30)
+
+- 日历升级至 0.21.10，按日期排列议程，完善只读日历的详情和写入入口。
+- 邮件升级至 1.0.4，让组合包的更新页显示实际安装版本。
+- Pin Calendar 0.21.10 for chronological agenda groups and read-only controls, and Email 1.0.4 for the correct version in the update panel.
+
 ## 0.15.7 (2026-11-30)
 
 - 邮件插件升级至 1.0.3。附件上传结果不确定时，草稿编辑器会刷新并恢复服务端已提交的附件与版本号，便于核对后手动重试。
