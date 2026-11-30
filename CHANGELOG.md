@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.15.6 (2026-11-30)
+
+- 邮件插件升级至 1.0.2，新增可选的 IMAP 已发送副本，预览发送或添加附件时自动保存编辑；副本保存失败仍保留 SMTP 提交回执，避免误重发。
+- Update Email to 1.0.2 for optional IMAP Sent copies and automatic saves before send review or attachment upload. Retain accepted SMTP receipts when saving a copy fails, preventing accidental resends.
+
 ## 0.15.5 (2026-11-29)
 
 - 日历插件升级至 0.21.9。管理员可以用密码文件配置 CalDAV，轮换文件后下次访问日历即生效。
