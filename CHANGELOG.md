@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.15.7 (2026-11-30)
+
+- 邮件插件升级至 1.0.3。附件上传结果不确定时，草稿编辑器会刷新并恢复服务端已提交的附件与版本号，便于核对后手动重试。
+- Update Email to 1.0.3. When an attachment upload has an ambiguous result, refresh the draft editor with server-committed attachments and revision so users can review before retrying.
+
 ## 0.15.6 (2026-11-30)
 
 - 邮件插件升级至 1.0.2，新增可选的 IMAP 已发送副本，预览发送或添加附件时自动保存编辑；副本保存失败仍保留 SMTP 提交回执，避免误重发。

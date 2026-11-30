@@ -30,8 +30,8 @@ importers:
         specifier: 0.4.10
         version: 0.4.10
       dsh-email:
-        specifier: 1.0.2
-        version: 1.0.2
+        specifier: 1.0.3
+        version: 1.0.3
       dsh-ffmpeg:
         specifier: 0.7.22
         version: 0.7.22
@@ -314,8 +314,8 @@ packages:
     resolution: {integrity: sha512-urpArjinmh0vaNvVagqMF3pDN0WVltVA0zL7ktEovNCbAa2Zqp6L3r9wPvGkoljuS4+z/BykWLoFhef5cguu2g==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  dsh-email@1.0.2:
-    resolution: {integrity: sha512-dnyqUYomSZkJp5GqyYcE1j0uHClt3EsqG51cj1LfQ5E7VeTWYG1KF5xBsGZ1H3Pn8xLUGk3HX4NkL5buZ3SjoA==}
+  dsh-email@1.0.3:
+    resolution: {integrity: sha512-pjx+hzodRsmtijz56pkA8x4dIJtZAxIzHJ+RFNzVUeMabnNT6RumZW81RebeWBMj5ElnzjfCJFvTFXOfMHVYcg==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
   dsh-ffmpeg@0.7.22:
@@ -1028,7 +1028,7 @@ snapshots:
     dependencies:
       '@stardustlc/dsh-updates': 0.2.11
 
-  dsh-email@1.0.2:
+  dsh-email@1.0.3:
     dependencies:
       '@deepseek-ai/schemastery': 3.18.3
       '@stardustlc/dsh-updates': 0.2.11
