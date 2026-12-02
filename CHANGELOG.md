@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.15.9 (2026-12-03)
+
+- 邮件更新至 1.1.1，包含 Outlook 浏览器登录与 rc.1 独立安装支持。Remotion 更新至 0.13.8，HyperFrames 更新至 0.14.9，两者的导演台字幕、预览等待和工程校验保持一致。Suite 本身仍要求 DSH `>=0.2.2-rc.3`。
+- Pin Email 1.1.1, Remotion 0.13.8 and HyperFrames 0.14.9. Email and Remotion support standalone installation on DSH rc.1; the Suite host requirement is unchanged.
+
 ## 0.15.8 (2026-11-30)
 
 - 日历升级至 0.21.10，按日期排列议程，完善只读日历的详情和写入入口。

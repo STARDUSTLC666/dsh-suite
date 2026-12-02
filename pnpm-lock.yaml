@@ -30,8 +30,8 @@ importers:
         specifier: 0.4.10
         version: 0.4.10
       dsh-email:
-        specifier: 1.0.4
-        version: 1.0.4
+        specifier: 1.1.1
+        version: 1.1.1
       dsh-ffmpeg:
         specifier: 0.7.22
         version: 0.7.22
@@ -39,8 +39,8 @@ importers:
         specifier: 0.5.3
         version: 0.5.3
       dsh-hyperframes:
-        specifier: 0.14.6
-        version: 0.14.6
+        specifier: 0.14.9
+        version: 0.14.9
       dsh-minimal-ptc:
         specifier: 0.6.25
         version: 0.6.25
@@ -48,8 +48,8 @@ importers:
         specifier: 1.1.4
         version: 1.1.4
       dsh-remotion:
-        specifier: 0.13.6
-        version: 0.13.6
+        specifier: 0.13.8
+        version: 0.13.8
       dsh-rss:
         specifier: 0.13.0
         version: 0.13.0
@@ -314,9 +314,9 @@ packages:
     resolution: {integrity: sha512-urpArjinmh0vaNvVagqMF3pDN0WVltVA0zL7ktEovNCbAa2Zqp6L3r9wPvGkoljuS4+z/BykWLoFhef5cguu2g==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  dsh-email@1.0.4:
-    resolution: {integrity: sha512-5kmlVf3iw9iDmKCtFT0F3bbkXJbMciK867TDpd+uxwjnsPO7KTPVr08uPrnvo/ubjTVcWyFh3GLlOziEzDZ4Ww==}
-    engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
+  dsh-email@1.1.1:
+    resolution: {integrity: sha512-hbofJB+0xr1rqlD6mx74a4R/Ga7tsC/vGlcNu1uJ0BSIcj1XOuOnBDqjA2HbWaOXpifzduhlQKqaTShmCSOFVA==}
+    engines: {dsh: '>=0.2.2-rc.1', node: ^22.19.0 || >=24.0.0}
 
   dsh-ffmpeg@0.7.22:
     resolution: {integrity: sha512-CeKm9OYlg0rWbgOfrNS8QnYpuLcurfYNenK/bPtTyEBNrkh87PGQLk0WAfWBdfoaacR4Qav63Pss1aTrlE3DjQ==}
@@ -326,8 +326,8 @@ packages:
     resolution: {integrity: sha512-6jdrq/G/ndkJEhQTbP575s6j7AK2ruV0stY0nZvcmXnyy/FP7X7GgSV3ygyH6JK2qitQsUOp42IlfYbnnHy9ZA==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  dsh-hyperframes@0.14.6:
-    resolution: {integrity: sha512-tUX/BsWYPu4OfPiGiIj3p6XT93TqJK1di4yzfc6eS+HzmpN+j+VFtXupLnJS2uBVtCIY3+Pw/DpBmBi+560MmQ==}
+  dsh-hyperframes@0.14.9:
+    resolution: {integrity: sha512-bmOIghT3r4G64qezeUdyrGh/mf845xF4kJs/gDzV0NVkB8Q8ZUomqgJvn3Bm3jc45adzBQOncfnF2mlXyWqGbg==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
   dsh-minimal-ptc@0.6.25:
@@ -343,9 +343,9 @@ packages:
       '@deepseek-ai/libreoffice-kit':
         optional: true
 
-  dsh-remotion@0.13.6:
-    resolution: {integrity: sha512-7oM10z4nACZ2y8z4k1A4GfYZr+gb/ouWpfb55inl7QRt8Cbltk9vezE6n71cmNgGam7AEc+3O5pthyKZmTN+sA==}
-    engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
+  dsh-remotion@0.13.8:
+    resolution: {integrity: sha512-iLVmRIOAQ+hYMEyiEtVQYlHv1y07LSGM4zcvrH7ZixOBq/jyU6c7lN3ZA4BSFnqrWrDwNOfePxzCVX6XSbG5tw==}
+    engines: {dsh: '>=0.2.2-rc.1', node: ^22.19.0 || >=24.0.0}
 
   dsh-rss@0.13.0:
     resolution: {integrity: sha512-NBsCMlPunJDEDyuDkCsHTXIY87WsFFZb4AvhPtQd8vJTvFFGPBup5JqOZ6ygidw76T8a5uvNa99GojEVeuV9sQ==}
@@ -1028,7 +1028,7 @@ snapshots:
     dependencies:
       '@stardustlc/dsh-updates': 0.2.11
 
-  dsh-email@1.0.4:
+  dsh-email@1.1.1:
     dependencies:
       '@deepseek-ai/schemastery': 3.18.3
       '@stardustlc/dsh-updates': 0.2.11
@@ -1053,7 +1053,7 @@ snapshots:
       '@stardustlc/dsh-updates': 0.2.11
       proper-lockfile: 4.1.2
 
-  dsh-hyperframes@0.14.6:
+  dsh-hyperframes@0.14.9:
     dependencies:
       '@stardustlc/dsh-updates': 0.2.11
       fflate: 0.8.3
@@ -1073,7 +1073,7 @@ snapshots:
       jsep: 1.4.0
       latex-utensils: 7.0.0
 
-  dsh-remotion@0.13.6:
+  dsh-remotion@0.13.8:
     dependencies:
       '@stardustlc/dsh-updates': 0.2.11
       fflate: 0.8.3
