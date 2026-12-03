@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.15.10 (2026-12-03)
+
+- 日历更新至 0.21.13：支持逐个日历筛选，手机侧栏和议程改为单列，其他工作台加载主题后日历按钮仍保持触控尺寸。Cite 升至 0.14.0，修正五种引文格式；PPT 升至 1.1.5，聊天按需加载 PPT 工具。
+- Pin Calendar 0.21.13, Cite 0.14.0 and PPT 1.1.5. Calendar keeps its larger touch targets alongside other workbenches. The other 15 components and the minimum DSH version are unchanged.
+
 ## 0.15.9 (2026-12-03)
 
 - 邮件更新至 1.1.1，包含 Outlook 浏览器登录与 rc.1 独立安装支持。Remotion 更新至 0.13.8，HyperFrames 更新至 0.14.9，两者的导演台字幕、预览等待和工程校验保持一致。Suite 本身仍要求 DSH `>=0.2.2-rc.3`。

@@ -14,6 +14,8 @@ Installing the suite automatically installs the verified versions of all 18 comp
 dsh plugin --profile web add @stardustlc/dsh-suite
 ```
 
+If the installed version is older than npm's `latest`, check the profile's pnpm `minimumReleaseAge` policy. A newly published suite or component may still be in the waiting period. Keep the policy in place, rerun the command after the suite and its components are eligible, and check the installed version.
+
 Alternatively, install the suite source from GitHub; its components still come from npm:
 
 ```bash
@@ -59,7 +61,7 @@ Keep your profile's `cordis.patch.yml` configuration overrides, then restart Web
 | | dsh-slack | 9 Slack tools (native Markdown alerts, channel history, threads, file uploads, reactions), one-click App Manifest, proxy support & two-way Socket Mode inbox |
 | Presets | dsh-minimal-ptc | Minimal-PTC agent preset |
 
-16 components provide `*_health`; use the read-only `ppt_themes` for PPT and check the preset picker for minimal-ptc. Some health tools contact external services or invoke local CLIs.
+16 components provide `*_health`. PPT tools load per chat: in automation, call `skill` with `name: dsh-ppt`, then call the read-only `ppt_themes` in the next step after the skill loads. The workbench does not require this step. For minimal-ptc, check the preset picker. Some health tools contact external services or invoke local CLIs.
 
 ## Troubleshooting
 

@@ -15,11 +15,11 @@ importers:
         specifier: 0.20.1
         version: 0.20.1
       dsh-calendar:
-        specifier: 0.21.10
-        version: 0.21.10
+        specifier: 0.21.13
+        version: 0.21.13
       dsh-cite:
-        specifier: 0.13.2
-        version: 0.13.2
+        specifier: 0.14.0
+        version: 0.14.0
       dsh-code-security:
         specifier: 0.10.5
         version: 0.10.5
@@ -45,8 +45,8 @@ importers:
         specifier: 0.6.25
         version: 0.6.25
       dsh-ppt:
-        specifier: 1.1.4
-        version: 1.1.4
+        specifier: 1.1.5
+        version: 1.1.5
       dsh-remotion:
         specifier: 0.13.8
         version: 0.13.8
@@ -294,12 +294,12 @@ packages:
     resolution: {integrity: sha512-qI4JLRKnSzqFqr7hAlS5xQDusBCjKSEG4t4+7aNrIQMHBcsC2TGEhuyABJdYkgSewL57PNLYEiibY2iPKhKpaA==}
     engines: {node: '>=20.19.0'}
 
-  dsh-calendar@0.21.10:
-    resolution: {integrity: sha512-RTfNCyfknwOv/mbiAW4310GsqqkQzjxj6fsCFqufliYpRgpyCEhWh7zBETEGDEyGHSawTKjGdlFIZDBD7IgilA==}
+  dsh-calendar@0.21.13:
+    resolution: {integrity: sha512-CxEZzcLdZMjKvoGWfIh9qyxa3Yb6CgI+Xbj8G/rMEm31538+bPpYApEbQ8KUpHQgUtw7cqd3+bmtgW6ayQMVug==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  dsh-cite@0.13.2:
-    resolution: {integrity: sha512-JvkBzypngsUW7CPJdBlqg+kQ+1iIRvqyJhHjZDhCQqrLh+G6y2yfeiQYD3+rQDt5Xvfr3O2Jno1LmfoNNXUVwA==}
+  dsh-cite@0.14.0:
+    resolution: {integrity: sha512-do0Ta3ihppzd0RN4SK+Ywg10M6VviVsE+mT34L+GEDCYQOO0uc/TGYCM1iCwhzLj7eV5JVIsIZFYv+/thXl7xQ==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
   dsh-code-security@0.10.5:
@@ -334,8 +334,8 @@ packages:
     resolution: {integrity: sha512-YEGfd6f8Wq2UNo2d14pqaj8KtVLlzEUsF/n5Tgz8XtTvdsA6xXLcjy6Fy5iwhvV31NiX2yjMA4dS74VTnBxmgA==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  dsh-ppt@1.1.4:
-    resolution: {integrity: sha512-hqQupiR1b+EQrhVBsp63vK3GK2CyAyy7XJ2TCEW9KxuPpHYCjfc9EzkwnyyamJA+ZD1dlURO8MIhhkxTTl66uA==}
+  dsh-ppt@1.1.5:
+    resolution: {integrity: sha512-FTKZjwN7Fv1eqeCib5k2wuTQtYP7ErNimURJF2cVN2ONW6D5jVJnWdNxGdZZSOxvPlpkd1zHc+8Y5WQNnc8Ncg==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
     peerDependencies:
       '@deepseek-ai/libreoffice-kit': 0.1.5 || 0.2.3
@@ -765,6 +765,9 @@ packages:
     engines: {node: '>= 14.6'}
     hasBin: true
 
+  zod@4.6.6:
+    resolution: {integrity: sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA==}
+
 snapshots:
 
   '@babel/code-frame@7.29.7':
@@ -988,7 +991,7 @@ snapshots:
       domelementtype: 3.0.0
       domhandler: 6.0.1
 
-  dsh-calendar@0.21.10:
+  dsh-calendar@0.21.13:
     dependencies:
       '@deepseek-ai/schemastery': 3.18.3
       '@stardustlc/dsh-updates': 0.2.11
@@ -1001,7 +1004,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  dsh-cite@0.13.2:
+  dsh-cite@0.14.0:
     dependencies:
       '@citation-js/core': 0.9.0
       '@citation-js/plugin-bibtex': 0.9.0(@citation-js/core@0.9.0)
@@ -1064,7 +1067,7 @@ snapshots:
     dependencies:
       '@stardustlc/dsh-updates': 0.2.11
 
-  dsh-ppt@1.1.4:
+  dsh-ppt@1.1.5:
     dependencies:
       '@office-kit/pptx': 0.21.0
       '@stardustlc/dsh-updates': 0.2.11
@@ -1072,6 +1075,7 @@ snapshots:
       fflate: 0.8.3
       jsep: 1.4.0
       latex-utensils: 7.0.0
+      zod: 4.6.6
 
   dsh-remotion@0.13.8:
     dependencies:
@@ -1484,3 +1488,5 @@ snapshots:
   xtend@4.0.2: {}
 
   yaml@2.9.1: {}
+
+  zod@4.6.6: {}
