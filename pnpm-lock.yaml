@@ -33,8 +33,8 @@ importers:
         specifier: 1.1.1
         version: 1.1.1
       dsh-ffmpeg:
-        specifier: 0.7.22
-        version: 0.7.22
+        specifier: 0.7.23
+        version: 0.7.23
       dsh-flakefinder:
         specifier: 0.5.3
         version: 0.5.3
@@ -318,8 +318,8 @@ packages:
     resolution: {integrity: sha512-hbofJB+0xr1rqlD6mx74a4R/Ga7tsC/vGlcNu1uJ0BSIcj1XOuOnBDqjA2HbWaOXpifzduhlQKqaTShmCSOFVA==}
     engines: {dsh: '>=0.2.2-rc.1', node: ^22.19.0 || >=24.0.0}
 
-  dsh-ffmpeg@0.7.22:
-    resolution: {integrity: sha512-CeKm9OYlg0rWbgOfrNS8QnYpuLcurfYNenK/bPtTyEBNrkh87PGQLk0WAfWBdfoaacR4Qav63Pss1aTrlE3DjQ==}
+  dsh-ffmpeg@0.7.23:
+    resolution: {integrity: sha512-mCXOe2jkx12O8PSn768t8/rk5IOHA6BR61gMPkPSdgVkUVw5UM1H4U2D3zZS+9p6sF5HHkH9+h7EahiXTmy7QA==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
   dsh-flakefinder@0.5.3:
@@ -1047,7 +1047,7 @@ snapshots:
       socks: 2.8.11
       yaml: 2.9.1
 
-  dsh-ffmpeg@0.7.22:
+  dsh-ffmpeg@0.7.23:
     dependencies:
       '@stardustlc/dsh-updates': 0.2.10
 

@@ -1,6 +1,6 @@
 {
   "name": "@stardustlc/dsh-suite",
-  "version": "0.15.10",
+  "version": "0.15.11",
   "description": "DeepSeek Harness 插件组合包：一次安装 18 个独立插件（含 10 个原生工作台，9 大工作台全面焕新专属非换皮交互、13 套明亮风格与 8 套字体搭配），支持整包同步与热重载。欢迎提交 issues。",
   "type": "module",
   "dsh": {
@@ -82,7 +82,7 @@
     "dsh-codex-port": "0.4.25",
     "dsh-dingtalk": "0.4.10",
     "dsh-email": "1.1.1",
-    "dsh-ffmpeg": "0.7.22",
+    "dsh-ffmpeg": "0.7.23",
     "dsh-flakefinder": "0.5.3",
     "dsh-hyperframes": "0.14.9",
     "dsh-minimal-ptc": "0.6.25",

@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.15.11 (2026-12-11)
+
+- FFmpeg 更新至 0.7.23。可以把 MP4 内嵌文本字幕导出为 SRT、WebVTT 或 ASS。剪辑结果显示成片实测时长，字幕提取失败或取消时会保留原有输出文件。
+- Updated FFmpeg to 0.7.23. Export embedded MP4 text subtitles as SRT, WebVTT or ASS. Cuts report the measured output duration. Failed or cancelled subtitle extractions preserve existing output files.
+
 ## 0.15.10 (2026-12-03)
 
 - 日历更新至 0.21.13：支持逐个日历筛选，手机侧栏和议程改为单列，其他工作台加载主题后日历按钮仍保持触控尺寸。Cite 升至 0.14.0，修正五种引文格式；PPT 升至 1.1.5，聊天按需加载 PPT 工具。
