@@ -1,5 +1,12 @@
 # 更新记录
 
+## 0.16.1 (2026-12-12)
+
+- 同步 16 个组件，保留 Email 1.1.4 和 RSS 0.14.0。修复 SQLite 表和生成列缺失、语音分段误拆数字、日历草稿取消、DOI 链接和清缓存后旧请求回写问题。更新检查可独立取消。单独安装的插件独立更新，套件中的组件仍随整包升级。
+- PPT 1.2.3 的 13 个工具只在加载技能的会话中注册。验收分别核对初始清单和加载后的完整工具名，避免把未启用误认为功能缺失。
+- Sync 16 components and keep Email 1.1.4 and RSS 0.14.0. Fix SQLite catalog omissions, speech segmentation, cancelled calendar drafts, DOI normalization and cache invalidation. Standalone update checks are cancellable per plugin; Suite keeps its single update target.
+- Verify all 13 session-scoped PPT tools after skill activation, separately from the startup inventory.
+
 ## 0.16.0 (2026-12-12)
 
 - 新对话按需展示 16 组工具，支持原生调用、PTC 和会话恢复。关闭 suite-on-demand 可恢复原列表。

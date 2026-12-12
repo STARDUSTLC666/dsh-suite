@@ -161,7 +161,18 @@ try {
           return host.on(event, listener, options)
         },
         effect(callback) { const dispose = callback(); if (typeof dispose === 'function') disposers.push(dispose) },
-        inject() { return () => {} }, // Web extensions are verified by smoke-harness.mjs.
+        inject(keys, install) {
+          // Replay a restored skill invocation through PPT's actual registration hook.
+          // The live skill call and cross-session isolation are checked by verify:demand.
+          if (plugin.name === 'dsh-ppt' && keys.length === 1 && keys[0] === 'agents') {
+            const session = { snapshotEvents: () => [{ type: 'user/message', data: {
+              source: { kind: 'skill-invocation', form: 'instructions', name: 'dsh-ppt' },
+            } }] }
+            const agent = { session, ctx: { tools: context.tools } }
+            install({ agents: { list: () => [agent] }, effect: context.effect, on: context.on })
+          }
+          return () => {}
+        },
         get(name) { return this[name] },
       }
       const usedServices = new Set()

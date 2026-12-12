@@ -67,9 +67,9 @@ dsh plugin --profile web remove @stardustlc/dsh-suite
 
 ## 按需调用
 
-开发版默认按会话展示工具。说“查一下邮件和日历”或直接写工具名，匹配的组在当步出现。关键词可能漏判或误判，模型也可调用 `suite_use({ groups: ['email', 'calendar'] })` 申请一组或多组并在下一步使用。PTC 在 `run_code` 里用 `tools.suite_use`，下一次调用再使用新增工具。PPT 仍通过 `skill({ name: 'dsh-ppt' })` 启用。已启用的组在该会话内保留，恢复会话后仍可用。新会话单独计算。
+从 0.16.0 起，默认按会话展示工具。说“查一下邮件和日历”或直接写工具名，匹配的组在当步出现。关键词可能漏判或误判，模型也可调用 `suite_use({ groups: ['email', 'calendar'] })` 申请一组或多组并在下一步使用。PTC 在 `run_code` 里用 `tools.suite_use`，下一次调用再使用新增工具。PPT 仍通过 `skill({ name: 'dsh-ppt' })` 启用。已启用的组在该会话内保留，恢复会话后仍可用。新会话单独计算。
 
-这里只缩减模型收到的工具声明。18 个组件仍正常加载，工作台和后台服务继续运行，权限、禁用项和审批规则保持原样。未收到用户消息的自动化任务、缺少必要宿主接口或无法使用发现入口时保留原工具列表。在实际使用的 profile 的 `cordis.patch.yml` 追加以下条目并重启，可恢复原列表。
+这里只缩减模型收到的工具声明。18 个组件仍正常加载，工作台和后台服务继续运行，权限、禁用项和审批规则保持原样。未收到用户消息的自动化任务、缺少必要宿主接口或无法使用发现入口时保留原工具列表。在实际使用的 profile 的 `cordis.patch.yml` 追加以下条目并重启，可关闭 Suite 的分组筛选。PPT 的 13 个工具仍需先加载技能，仅在该会话内注册。
 
 ```yaml
 - id: suite-on-demand
@@ -109,7 +109,7 @@ dsh plugin --profile web remove @stardustlc/dsh-suite
 
 ```bash
 npm pack --ignore-scripts
-pnpm verify:demand --cli /path/to/@deepseek-ai/dsh/lib/bin.js --tarball ./stardustlc-dsh-suite-0.16.0.tgz --report ../.harness-validation/demand.json
+pnpm verify:demand --cli /path/to/@deepseek-ai/dsh/lib/bin.js --tarball ./stardustlc-dsh-suite-0.16.1.tgz --report ../.harness-validation/demand.json
 ```
 
 ```bash

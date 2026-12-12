@@ -1,6 +1,6 @@
 {
   "name": "@stardustlc/dsh-suite",
-  "version": "0.16.0",
+  "version": "0.16.1",
   "description": "DeepSeek Harness 插件组合包：一次安装 18 个独立插件（含 10 个原生工作台，9 大工作台全面焕新专属非换皮交互、13 套明亮风格与 8 套字体搭配），支持整包同步与热重载。欢迎提交 issues。",
   "type": "module",
   "dsh": {
@@ -78,24 +78,24 @@
     "dsh": ">=0.2.2-rc.3"
   },
   "dependencies": {
-    "@stardustlc/dsh-docker": "0.5.25",
-    "@stardustlc/dsh-dream": "0.20.1",
-    "dsh-calendar": "0.21.13",
-    "dsh-cite": "0.14.0",
-    "dsh-code-security": "0.10.5",
-    "dsh-codex-port": "0.4.25",
-    "dsh-dingtalk": "0.4.10",
+    "@stardustlc/dsh-docker": "0.5.26",
+    "@stardustlc/dsh-dream": "0.20.2",
+    "dsh-calendar": "0.21.14",
+    "dsh-cite": "0.14.1",
+    "dsh-code-security": "0.10.6",
+    "dsh-codex-port": "0.4.26",
+    "dsh-dingtalk": "0.4.11",
     "dsh-email": "1.1.4",
-    "dsh-ffmpeg": "0.7.23",
-    "dsh-flakefinder": "0.5.3",
-    "dsh-hyperframes": "0.14.9",
-    "dsh-minimal-ptc": "0.6.25",
-    "dsh-ppt": "1.1.5",
-    "dsh-remotion": "0.13.8",
+    "dsh-ffmpeg": "0.7.24",
+    "dsh-flakefinder": "0.5.4",
+    "dsh-hyperframes": "0.14.11",
+    "dsh-minimal-ptc": "0.6.26",
+    "dsh-ppt": "1.2.3",
+    "dsh-remotion": "0.13.10",
     "dsh-rss": "0.14.0",
-    "dsh-slack": "0.7.0",
-    "dsh-sql": "0.9.5",
-    "dsh-voice": "0.11.5"
+    "dsh-slack": "0.7.1",
+    "dsh-sql": "0.9.6",
+    "dsh-voice": "0.11.6"
   },
   "devDependencies": {
     "js-yaml": "^4.1.0"

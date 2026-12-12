@@ -26,11 +26,20 @@ async function exercise(ctx, config, report) {
   const { LlmAdapter, createUserMessage } = await import(pathToFileURL(createRequire(config.cli).resolve('@deepseek-ai/dsh-llm')).href)
   const inventory = ctx.tools.definitions().map(tool => tool.name).sort()
   const skills = (await ctx.skills.list()).map(skill => skill.name).sort()
-  report.inventory = { tools: inventory.filter(name => name !== 'suite_use'), skills }
-  if (config.baseline) {
-    const baseline = JSON.parse(readFileSync(config.baseline, 'utf8')).registry
-    assert.deepEqual(report.inventory.tools, baseline.tools)
-    assert.deepEqual(skills, baseline.skills)
+  const rootTools = inventory.filter(name => name !== 'suite_use')
+  const pptNames = names => names.filter(name => name.startsWith('ppt_')).sort()
+  assert.deepEqual(pptNames(inventory), [], 'PPT tools must not leak into the root registry')
+  function checkInventory(activated) {
+    const sessionTools = pptNames(activated.names)
+    assert.equal(new Set(sessionTools).size, 13)
+    assert.equal(sessionTools.length, 13)
+    report.inventory = { tools: rootTools.concat(sessionTools).sort(), skills }
+    report.summary.sessionTools = sessionTools.length
+    if (config.baseline) {
+      const baseline = JSON.parse(readFileSync(config.baseline, 'utf8')).registry
+      assert.deepEqual(report.inventory.tools, baseline.tools)
+      assert.deepEqual(skills, baseline.skills)
+    }
   }
   assert.equal(inventory.includes('suite_use'), !config.full)
   const responses = []
@@ -79,7 +88,14 @@ async function exercise(ctx, config, report) {
     assert.equal(plain.names.includes('ffmpeg_probe'), config.full)
     assert.equal(plain.names.includes('suite_use'), !config.full)
     report.summary = { registered: inventory.length, skills: skills.length, plain: plain.names.length, bytes: plain.bytes }
-    if (config.full) return
+    assert.deepEqual(pptNames(plain.names), [])
+    const loadPpt = { name: 'skill', args: { name: 'dsh-ppt' } }
+    if (config.full) {
+      const [, activated] = await chat(a, '加载演示文稿技能', loadPpt)
+      assert.equal(report.results.at(-1).failed, false)
+      checkInventory(activated)
+      return
+    }
     const [mail] = await chat(a, '一起看看邮件和日历')
     assert.ok(mail.names.includes('email_list') && mail.names.includes('calendar_list') && !mail.names.includes('ffmpeg_probe'))
     const [followup] = await chat(a, '继续')
@@ -114,9 +130,13 @@ async function exercise(ctx, config, report) {
     assert.deepEqual(config.names.filter(name => plain.names.includes(name)), [])
     assert.deepEqual(plain.names.concat(config.names).sort(), all.names)
     report.expanded = all.names.filter(name => name !== 'suite_use')
-    const [, ppt] = await chat(c, '加载演示文稿技能', { name: 'skill', args: { name: 'dsh-ppt' } })
-    assert.equal(report.results.at(-1).failed, false)
-    assert.equal(ppt.names.filter(name => name.startsWith('ppt_')).length, 13)
+    const [, ppt, themes] = await chat(c, '加载演示文稿技能', loadPpt, { name: 'ppt_themes', args: {} })
+    assert.ok(report.results.slice(-2).every(result => !result.failed))
+    checkInventory(ppt)
+    assert.deepEqual(themes.names, ppt.names)
+    assert.deepEqual(ppt.names, all.names.concat(pptNames(ppt.names)).sort())
+    const [separate] = await chat(await create(), '你好')
+    assert.deepEqual(separate.names, plain.names, 'PPT and selected groups must stay local to their session')
     report.summary.catalog = { groups: config.groups.length, names: config.names.length, withPpt: ppt.names.length }
     const ptc = await create(true)
     const before = report.results.length

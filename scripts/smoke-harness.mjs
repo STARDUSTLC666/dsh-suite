@@ -92,7 +92,8 @@ export const inject = ['tools', 'skills', 'appReady', 'agents', 'agentPresets', 
 export function apply(ctx, config) {
   ctx.effect(() => ctx.appReady.onReady(() => {
     void (async () => {
-      const tools = ctx.tools.definitions().map(tool => tool.name).sort()
+      const rootTools = ctx.tools.definitions().map(tool => tool.name).sort()
+      const sessionTools = []
       const skills = (await ctx.skills.list()).map(skill => skill.name).sort()
       const preset = (await ctx.agentPresets.list()).some(preset => preset.id === 'ptc-minimal' && !preset.broken)
       const handle = await ctx.agents.create({
@@ -101,6 +102,14 @@ export function apply(ctx, config) {
       })
       let presetRuntime
       try {
+        if (skills.includes('dsh-ppt')) {
+          const skill = await ctx.skills.get('dsh-ppt')
+          handle.agent.session.append('user/message', {
+            id: 'smoke-ppt', role: 'user', content: [{ type: 'text', text: skill.content }],
+            source: { kind: 'skill-invocation', name: 'dsh-ppt', form: 'instructions' },
+          }, { surfaceOp: 'append' })
+          sessionTools.push(...ctx.tools.schemas(handle.agent).map(tool => tool.name).filter(name => name.startsWith('ppt_')).sort())
+        }
         const assembly = await ctx.systemPrompt.assemble({ scope: handle.agent })
         presetRuntime = {
           mounted: true,
@@ -123,7 +132,8 @@ export function apply(ctx, config) {
         const result = batch.results[0].result
         skillHealth[name] = { isError: result.isError, value: result.value }
       }
-      writeFileSync(config.report, JSON.stringify({ tools, skills, preset, presetRuntime, skillHealth }, null, 2))
+      const tools = rootTools.concat(sessionTools).sort()
+      writeFileSync(config.report, JSON.stringify({ tools, rootTools, sessionTools, skills, preset, presetRuntime, skillHealth }, null, 2))
     })().catch(error => {
       writeFileSync(config.report, JSON.stringify({ error: error.message }))
     })
@@ -237,6 +247,9 @@ try {
   assert.ok(readyUrl, `Harness did not become ready: ${output.slice(-6000)}`)
   const registry = JSON.parse(readFileSync(probeResult, 'utf8'))
   assert.ok(!registry.error, registry.error)
+  assert.ok(registry.skills.includes('dsh-ppt'))
+  assert.deepEqual(registry.rootTools.filter(name => name.startsWith('ppt_')), [])
+  assert.equal(new Set(registry.sessionTools).size, 13, 'PPT activation did not register all tools')
   const prefixes = ['calendar_', 'cite_', 'secure_', 'codex_', 'dingtalk_', 'docker_', 'dream_',
     'email_', 'ffmpeg_', 'flaky_', 'hyperframes_', 'ppt_', 'remotion_', 'rss_', 'slack_', 'sql_', 'voice_']
   const missing = prefixes.filter(prefix => !registry.tools.some(name => name.startsWith(prefix)))

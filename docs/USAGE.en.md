@@ -79,9 +79,9 @@ Start with the component's `*_health` tool when you need more detail.
 
 ## On-demand tools
 
-Development builds show tool groups per conversation. Human text like “check mail and calendar” or an exact tool name can match in the current step. Keyword matches are approximate. The model can request one or more groups with `suite_use({ groups: ['email', 'calendar'] })`, then use them in the next step. In PTC call `tools.suite_use` within `run_code` and use the expanded SDK on the next call. PPT still uses `skill({ name: 'dsh-ppt' })`. Active groups survive resume and stay separate across conversations.
+Since 0.16.0, Suite shows tool groups per conversation by default. Human text like “check mail and calendar” or an exact tool name can match in the current step. Keyword matches are approximate. The model can request one or more groups with `suite_use({ groups: ['email', 'calendar'] })`, then use them in the next step. In PTC call `tools.suite_use` within `run_code` and use the expanded SDK on the next call. PPT still uses `skill({ name: 'dsh-ppt' })`. Active groups survive resume and stay separate across conversations.
 
-Only model-facing declarations change. All 18 components, workbenches, services, approvals and permissions remain in place. Automated agents without human input, unsupported hosts and presets without access to the discovery tool keep their original lists. To opt out, append this entry to the profile's `cordis.patch.yml` and restart.
+Only model-facing declarations change. All 18 components, workbenches, services, approvals and permissions remain in place. Automated agents without human input, unsupported hosts and presets without access to the discovery tool keep their original lists. Opting out disables Suite group filtering, not PPT’s own skill gate: its 13 tools remain session-scoped. To opt out, append this entry to the profile's `cordis.patch.yml` and restart.
 
 ```yaml
 - id: suite-on-demand
@@ -98,7 +98,7 @@ The end-to-end check requires npm access, an official DSH CLI, FFmpeg and ffprob
 
 ```bash
 npm pack --ignore-scripts
-pnpm verify:demand --cli /path/to/@deepseek-ai/dsh/lib/bin.js --tarball ./stardustlc-dsh-suite-0.16.0.tgz --report ../.harness-validation/demand.json
+pnpm verify:demand --cli /path/to/@deepseek-ai/dsh/lib/bin.js --tarball ./stardustlc-dsh-suite-0.16.1.tgz --report ../.harness-validation/demand.json
 ```
 
 ```bash
