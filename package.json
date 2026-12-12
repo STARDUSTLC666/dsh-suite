@@ -1,6 +1,6 @@
 {
   "name": "@stardustlc/dsh-suite",
-  "version": "0.15.11",
+  "version": "0.16.0",
   "description": "DeepSeek Harness 插件组合包：一次安装 18 个独立插件（含 10 个原生工作台，9 大工作台全面焕新专属非换皮交互、13 套明亮风格与 8 套字体搭配），支持整包同步与热重载。欢迎提交 issues。",
   "type": "module",
   "dsh": {
@@ -8,7 +8,8 @@
     "bundle": {
       "patch": [
         "./cordis.patch.yml",
-        "./ptc-minimal.patch.yml"
+        "./ptc-minimal.patch.yml",
+        "./on-demand.patch.yml"
       ]
     }
   },
@@ -17,17 +18,20 @@
     "README.md",
     "README.en.md",
     "ptc-minimal.patch.yml",
+    "on-demand.patch.yml",
+    "lib",
     "docs",
     "CHANGELOG.md",
     "assets/plugin-icon.webp",
     "locale"
   ],
   "scripts": {
-    "build": "node --check scripts/smoke-harness.mjs && node --check scripts/verify-local.mjs && node --check scripts/verify-compat.mjs && node --check scripts/sync-workbench-ui.mjs",
-    "test": "node --test \"test/*.test.mjs\"",
+    "build": "node --check scripts/smoke-harness.mjs && node --check scripts/verify-local.mjs && node --check scripts/verify-compat.mjs && node --check scripts/sync-workbench-ui.mjs && node --check lib/on-demand.js && node --check lib/tool-groups.js && node --check lib/activation.js && node --check scripts/verify-on-demand.mjs && node --check scripts/lib/demand-probe.mjs",
+    "test": "node --test \"test/*.test.mjs\" \"packages/updates/test/*.test.mjs\"",
     "verify": "node scripts/verify-local.mjs",
     "verify:contracts": "node scripts/verify-local.mjs --contracts-only",
-    "verify:compat": "node scripts/verify-compat.mjs"
+    "verify:compat": "node scripts/verify-compat.mjs",
+    "verify:demand": "node scripts/verify-on-demand.mjs"
   },
   "keywords": [
     "deepseek",
@@ -81,14 +85,14 @@
     "dsh-code-security": "0.10.5",
     "dsh-codex-port": "0.4.25",
     "dsh-dingtalk": "0.4.10",
-    "dsh-email": "1.1.1",
+    "dsh-email": "1.1.4",
     "dsh-ffmpeg": "0.7.23",
     "dsh-flakefinder": "0.5.3",
     "dsh-hyperframes": "0.14.9",
     "dsh-minimal-ptc": "0.6.25",
     "dsh-ppt": "1.1.5",
     "dsh-remotion": "0.13.8",
-    "dsh-rss": "0.13.0",
+    "dsh-rss": "0.14.0",
     "dsh-slack": "0.7.0",
     "dsh-sql": "0.9.5",
     "dsh-voice": "0.11.5"
@@ -112,6 +116,8 @@
     "./ptc-minimal.patch.yml": "./ptc-minimal.patch.yml",
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json",
-    "./icon": "./assets/plugin-icon.webp"
+    "./icon": "./assets/plugin-icon.webp",
+    "./on-demand.patch.yml": "./on-demand.patch.yml",
+    "./on-demand": "./lib/on-demand.js"
   }
 }

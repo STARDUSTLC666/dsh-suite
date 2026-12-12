@@ -30,8 +30,8 @@ importers:
         specifier: 0.4.10
         version: 0.4.10
       dsh-email:
-        specifier: 1.1.1
-        version: 1.1.1
+        specifier: 1.1.4
+        version: 1.1.4
       dsh-ffmpeg:
         specifier: 0.7.23
         version: 0.7.23
@@ -51,8 +51,8 @@ importers:
         specifier: 0.13.8
         version: 0.13.8
       dsh-rss:
-        specifier: 0.13.0
-        version: 0.13.0
+        specifier: 0.14.0
+        version: 0.14.0
       dsh-slack:
         specifier: 0.7.0
         version: 0.7.0
@@ -207,6 +207,10 @@ packages:
     resolution: {integrity: sha512-H2AJ3dxmnHimHHck2TpYjFEBbY9D2LlYpmVaxcxk6+goNBgAMOUY5wj6G7v/U1Z+/c7cHkVIpLFDGvnWfJNE0w==}
     engines: {node: ^22.19.0 || >=24.0.0}
 
+  '@stardustlc/dsh-updates@0.2.12':
+    resolution: {integrity: sha512-5UJi1ePqStS0ag0jMnR/l4Yc6od7iehJTLtjykfkIDFZb+/QQcjKcObw5LoQID4iv9mJoqOE4v93xC1yxPKJnQ==}
+    engines: {node: ^22.19.0 || >=24.0.0}
+
   '@types/node@26.5.1':
     resolution: {integrity: sha512-CzNm2FezW4VR/LjG6yUdiEgLE/rAQ9Slj5gCu/C2VrdcW7I0ahNZ8DRbHT7zOZ6r3ONgd/bsQIeSaoDGrd1C6g==}
 
@@ -314,8 +318,8 @@ packages:
     resolution: {integrity: sha512-urpArjinmh0vaNvVagqMF3pDN0WVltVA0zL7ktEovNCbAa2Zqp6L3r9wPvGkoljuS4+z/BykWLoFhef5cguu2g==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  dsh-email@1.1.1:
-    resolution: {integrity: sha512-hbofJB+0xr1rqlD6mx74a4R/Ga7tsC/vGlcNu1uJ0BSIcj1XOuOnBDqjA2HbWaOXpifzduhlQKqaTShmCSOFVA==}
+  dsh-email@1.1.4:
+    resolution: {integrity: sha512-ETSpA9SInWrE8dKUql2/XzjM0WY1JJwGVmHSp/o/euoy8Pjp5fE1+XtosjOLHL9oWmHI1zrwynQGHz6pB7MrUg==}
     engines: {dsh: '>=0.2.2-rc.1', node: ^22.19.0 || >=24.0.0}
 
   dsh-ffmpeg@0.7.23:
@@ -347,8 +351,8 @@ packages:
     resolution: {integrity: sha512-iLVmRIOAQ+hYMEyiEtVQYlHv1y07LSGM4zcvrH7ZixOBq/jyU6c7lN3ZA4BSFnqrWrDwNOfePxzCVX6XSbG5tw==}
     engines: {dsh: '>=0.2.2-rc.1', node: ^22.19.0 || >=24.0.0}
 
-  dsh-rss@0.13.0:
-    resolution: {integrity: sha512-NBsCMlPunJDEDyuDkCsHTXIY87WsFFZb4AvhPtQd8vJTvFFGPBup5JqOZ6ygidw76T8a5uvNa99GojEVeuV9sQ==}
+  dsh-rss@0.14.0:
+    resolution: {integrity: sha512-mVZJ93p+EFH936ELR7llBnoNxmtASkkN45o4OFOJ+jSJ6WTFGEho4MZVhaw5Qa9IRzDmP1Z1DksuExBO6H4yUg==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
   dsh-slack@0.7.0:
@@ -916,6 +920,12 @@ snapshots:
       proper-lockfile: 4.1.2
       semver: 7.8.5
 
+  '@stardustlc/dsh-updates@0.2.12':
+    dependencies:
+      acorn: 8.15.0
+      proper-lockfile: 4.1.2
+      semver: 7.8.5
+
   '@types/node@26.5.1':
     dependencies:
       undici-types: 8.9.0
@@ -1031,10 +1041,10 @@ snapshots:
     dependencies:
       '@stardustlc/dsh-updates': 0.2.11
 
-  dsh-email@1.1.1:
+  dsh-email@1.1.4:
     dependencies:
       '@deepseek-ai/schemastery': 3.18.3
-      '@stardustlc/dsh-updates': 0.2.11
+      '@stardustlc/dsh-updates': 0.2.12
       html-to-text: 10.0.1
       htmlparser2: 12.0.0
       imapflow: 2.2.1
@@ -1084,10 +1094,10 @@ snapshots:
       proper-lockfile: 4.1.2
       yaml: 2.9.1
 
-  dsh-rss@0.13.0:
+  dsh-rss@0.14.0:
     dependencies:
       '@deepseek-ai/schemastery': 3.18.3
-      '@stardustlc/dsh-updates': 0.2.10
+      '@stardustlc/dsh-updates': 0.2.12
       fast-xml-parser: 5.11.1
       schemastery: 3.18.0
       socks: 2.8.11

@@ -65,6 +65,17 @@ dsh plugin --profile web remove @stardustlc/dsh-suite
 
 16 个组件提供 `*_health` 自检工具。PPT 按对话加载：自动化脚本先调用 `skill`（`name: dsh-ppt`），成功后在下一步调用只读的 `ppt_themes`。工作台不需要这一步。minimal-ptc 则检查预设是否出现在选择器中。部分 health 会访问外部服务或调用本地 CLI。
 
+## 按需调用
+
+开发版默认按会话展示工具。说“查一下邮件和日历”或直接写工具名，匹配的组在当步出现。关键词可能漏判或误判，模型也可调用 `suite_use({ groups: ['email', 'calendar'] })` 申请一组或多组并在下一步使用。PTC 在 `run_code` 里用 `tools.suite_use`，下一次调用再使用新增工具。PPT 仍通过 `skill({ name: 'dsh-ppt' })` 启用。已启用的组在该会话内保留，恢复会话后仍可用。新会话单独计算。
+
+这里只缩减模型收到的工具声明。18 个组件仍正常加载，工作台和后台服务继续运行，权限、禁用项和审批规则保持原样。未收到用户消息的自动化任务、缺少必要宿主接口或无法使用发现入口时保留原工具列表。在实际使用的 profile 的 `cordis.patch.yml` 追加以下条目并重启，可恢复原列表。
+
+```yaml
+- id: suite-on-demand
+  disabled: true
+```
+
 ## 配置
 
 在 profile 的 `cordis.patch.yml` 里按组件 id 覆盖即可，例如：
@@ -94,9 +105,16 @@ dsh plugin --profile web remove @stardustlc/dsh-suite
 
 ## 开发
 
+以下端到端检查需要 npm 网络、官方 DSH CLI、FFmpeg 和 ffprobe。它在独立 Web profile 安装候选包，分别启动全量和按需模式。使用本地脚本化模型和只读权限，统计工具声明 JSON 字节，未测模型 token 或启动速度。可加 `--baseline` 指向改动前的宿主烟测报告。
+
+```bash
+npm pack --ignore-scripts
+pnpm verify:demand --cli /path/to/@deepseek-ai/dsh/lib/bin.js --tarball ./stardustlc-dsh-suite-0.16.0.tgz --report ../.harness-validation/demand.json
+```
+
 ```bash
 pnpm install
-pnpm test   # 套件清单、文档和离线执行环境的测试
+pnpm test   # 套件清单、文档、离线执行环境与共享更新库回归测试
 ```
 
 本地 18 个组件仓库应与 `dsh-suite` 放在同一个父目录，组件开发依赖与 Harness 构建产物需预先就绪。验证器从 `cordis.patch.yml` 自动发现组件，通过本地 TypeScript 编译器重建，再运行各组件 `test/` 下的单元测试；不执行安装命令。

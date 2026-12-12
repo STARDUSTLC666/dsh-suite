@@ -1,0 +1,4 @@
+# Disable this entry in the profile to keep the original full tool list.
+- insert:
+    - id: suite-on-demand
+      name: '@stardustlc/dsh-suite/on-demand'

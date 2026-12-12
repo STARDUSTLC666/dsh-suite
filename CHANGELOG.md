@@ -1,5 +1,13 @@
 # 更新记录
 
+## 0.16.0 (2026-12-12)
+
+- 新对话按需展示 16 组工具，支持原生调用、PTC 和会话恢复。关闭 suite-on-demand 可恢复原列表。
+- Show 16 tool groups on demand in native and PTC chats, with session restoration and a full-list opt-out.
+
+- 同步 Email 1.1.4 的可选 OAuth2 加密和保留未读功能、RSS 0.14.0 的全量刷新、文章缓存与站内阅读；推荐目录和原文入口仍可用。
+- Pin Email 1.1.4 and RSS 0.14.0 for optional OAuth2 encryption, markRead control, feed refresh, cached headlines and an in-app reader without removing the catalog or external links.
+
 ## 0.15.11 (2026-12-11)
 
 - FFmpeg 更新至 0.7.23。可以把 MP4 内嵌文本字幕导出为 SRT、WebVTT 或 ASS。剪辑结果显示成片实测时长，字幕提取失败或取消时会保留原有输出文件。

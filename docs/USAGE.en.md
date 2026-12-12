@@ -77,15 +77,33 @@ Start with the component's `*_health` tool when you need more detail.
 | A component still fails after configuration | Accounts, external programs and network requirements belong to each component | Run its `*_health` tool and follow its output |
 | Slow dependency downloads | Restricted npm network | Prefer the npm install command above, then retry with a proxy |
 
+## On-demand tools
+
+Development builds show tool groups per conversation. Human text like “check mail and calendar” or an exact tool name can match in the current step. Keyword matches are approximate. The model can request one or more groups with `suite_use({ groups: ['email', 'calendar'] })`, then use them in the next step. In PTC call `tools.suite_use` within `run_code` and use the expanded SDK on the next call. PPT still uses `skill({ name: 'dsh-ppt' })`. Active groups survive resume and stay separate across conversations.
+
+Only model-facing declarations change. All 18 components, workbenches, services, approvals and permissions remain in place. Automated agents without human input, unsupported hosts and presets without access to the discovery tool keep their original lists. To opt out, append this entry to the profile's `cordis.patch.yml` and restart.
+
+```yaml
+- id: suite-on-demand
+  disabled: true
+```
+
 ## Configuration
 
 Override any component by its id in your profile's `cordis.patch.yml`.
 
 ## Development
 
+The end-to-end check requires npm access, an official DSH CLI, FFmpeg and ffprobe. It installs the candidate into an isolated Web profile and runs full and on-demand modes with a scripted local model and read-only permissions. The metric is serialized tool JSON bytes. Token counts and startup latency are unmeasured. Optionally pass `--baseline` with a pre-change smoke report.
+
+```bash
+npm pack --ignore-scripts
+pnpm verify:demand --cli /path/to/@deepseek-ai/dsh/lib/bin.js --tarball ./stardustlc-dsh-suite-0.16.0.tgz --report ../.harness-validation/demand.json
+```
+
 ```bash
 pnpm install
-pnpm test   # suite manifest, documentation and offline-environment tests
+pnpm test   # suite manifest/docs, offline environment and shared updater regression tests
 ```
 
 Place the 18 component checkouts beside `dsh-suite`, with development dependencies already installed and Harness already built. The verifier discovers components from `cordis.patch.yml`, rebuilds with each local TypeScript compiler and runs top-level unit tests. It never runs an installation command.
