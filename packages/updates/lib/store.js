@@ -2,7 +2,7 @@ import { promises as fs } from 'node:fs'
 import { join } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import lockfile from 'proper-lockfile'
-import { DEFAULT_PREFERENCES, preferences } from './policy.js'
+import { DEFAULT_PREFERENCES, PACKAGES, preferences } from './policy.js'
 
 export class UpdateStore {
   constructor(profileDir) {
@@ -43,7 +43,7 @@ export class UpdateStore {
       const stat = await fs.lstat(this.cacheFile)
       if (!stat.isFile() || stat.isSymbolicLink() || stat.size > 256 * 1024) return null
       const value = JSON.parse(await fs.readFile(this.cacheFile, 'utf8'))
-      return value?.schema === 1 && Number.isSafeInteger(value.checkedAt) && Array.isArray(value.rows) && value.rows.length <= 21 ? value : null
+      return value?.schema === 1 && Number.isSafeInteger(value.checkedAt) && Array.isArray(value.rows) && value.rows.length <= Object.keys(PACKAGES).length ? value : null
     } catch { return null }
   }
   async saveCache(rows, checkedAt, automaticAttempts = {}) { await this.atomic(this.cacheFile, { schema: 1, checkedAt, rows, automaticAttempts }) }

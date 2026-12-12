@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.12 (2026-12-12)
+
+- Cancel background requests per plugin, including stale automatic refreshes. Keep other plugins and manual checks running.
+- Size the cache for the complete supported package list and ignore malformed rows on startup.
+
 ## 0.2.11 (2026-11-28)
 
 - Ignore out-of-order status responses so a delayed poll cannot roll back a newer update check or job status in plugin details.

@@ -26,7 +26,7 @@ export class UpdateCoordinator {
   }
   async initialize() {
     const cache = await this.store.readCache()
-    if (cache) { this.checkedAt = cache.checkedAt; this.rows = cache.rows.filter(row => Object.hasOwn(PACKAGES, row.name)); this.automaticAttempts = Object.fromEntries(Object.entries(cache.automaticAttempts ?? {}).filter(([name, version]) => Object.hasOwn(PACKAGES, name) && semver.valid(version))) }
+    if (cache) { this.checkedAt = cache.checkedAt; this.rows = cache.rows.filter(row => typeof row?.name === 'string' && Object.hasOwn(PACKAGES, row.name)); this.automaticAttempts = Object.fromEntries(Object.entries(cache.automaticAttempts ?? {}).filter(([name, version]) => Object.hasOwn(PACKAGES, name) && semver.valid(version))) }
     this.initialized = true
   }
   async current() {
@@ -85,7 +85,7 @@ export class UpdateCoordinator {
       return preferences({ ...current, packages: { ...current.packages, [input.name]: updated } })
     })
     const changed = packagePreferences(next, input.name)
-    if (!changed.checkEnabled && !this.checkManual && this.checkNames?.has(input.name)) this.checkAbort?.abort(new Error('checks-disabled'))
+    if (!changed.checkEnabled) this.backgroundChecks?.get(input.name)?.abort(new Error('checks-disabled'))
     if (!changed.autoInstall && this.job?.name === input.name && this.job.mode === 'automatic' && ['waiting', 'verifying', 'installing'].includes(this.job.state)) await this.cancel(this.job.id)
     return next
   }
@@ -109,30 +109,35 @@ export class UpdateCoordinator {
   async performCheck(manual, name) {
     if (name !== undefined && !Object.hasOwn(PACKAGES, name)) throw new Error('unknown-package')
     if (this.checkPromise) await this.checkPromise
+    const rows = await this.current()
     const state = await this.store.read()
-    if (state.error) return this.snapshot()
-    const rows = await this.current(), names = rows.filter(row => row.sourceKind === 'registry' && !row.bundledBy && (name === undefined || row.name === name) && (manual ? !row.release || !!row.error || !this.lastManualChecks.has(row.name) || this.now() - this.lastManualChecks.get(row.name) >= 5000 : packagePreferences(state.value, row.name).checkEnabled && this.now() - Math.max(row.checkedAt ?? 0, this.lastCheckAttempts.get(row.name) ?? -Infinity) >= CHECK_INTERVAL)).map(row => row.name)
+    if (state.error || this.abort.signal.aborted) return this.snapshot()
+    const names = rows.filter(row => row.sourceKind === 'registry' && !row.bundledBy && (name === undefined || row.name === name) && (manual ? !row.release || !!row.error || !this.lastManualChecks.has(row.name) || this.now() - this.lastManualChecks.get(row.name) >= 5000 : packagePreferences(state.value, row.name).checkEnabled && this.now() - Math.max(row.checkedAt ?? 0, this.lastCheckAttempts.get(row.name) ?? -Infinity) >= CHECK_INTERVAL)).map(row => row.name)
     if (!names.length) return this.snapshot()
     if (manual) for (const name of names) this.lastManualChecks.set(name, this.now())
     this.checkNames = new Set(names)
     this.checking = true
-    this.checkManual = manual; this.checkAbort = new AbortController()
-    const signal = AbortSignal.any([this.abort.signal, this.checkAbort.signal])
+    const controllers = new Map(names.map(name => [name, new AbortController()]))
+    if (!manual) this.backgroundChecks = controllers
     this.checkPromise = (async () => {
+      const attempts = new Map(this.lastCheckAttempts)
       const next = rows.map(row => ({ ...row }))
       for (let i = 0; i < next.length; i += 2) await Promise.all(next.slice(i, i + 2).map(async row => {
-        if (!this.checkNames.has(row.name)) return
+        const controller = controllers.get(row.name)
+        if (!controller || controller.signal.aborted || this.abort.signal.aborted) return
+        const signal = AbortSignal.any([this.abort.signal, controller.signal])
         const prevRelease = row.release, prevCheckedAt = row.checkedAt
         let source
         try {
           source = await this.registry.metadata(row.name, signal)
+          if (signal.aborted) return
         } catch {
-          signal.throwIfAborted()
+          if (signal.aborted) return
           row.error = 'check-failed'
           if (prevRelease) {
             row.release = prevRelease
             row.checkedAt = prevCheckedAt
-            this.lastCheckAttempts.set(row.name, this.now())
+            attempts.set(row.name, this.now())
           } else {
             row.release = undefined
             row.checkedAt = this.now()
@@ -147,19 +152,27 @@ export class UpdateCoordinator {
           row.release = undefined
           row.error = 'check-failed'
         }
-        this.lastCheckAttempts.delete(row.name)
+        attempts.delete(row.name)
         row.checkedAt = this.now()
         row.available = !!row.release?.compatible && !!semver.valid(row.release.version) && !!semver.valid(row.version) && semver.gt(row.release.version, row.version)
       }))
-      signal.throwIfAborted()
-      this.rows = next; this.checkedAt = this.now(); await this.store.saveCache(next, this.checkedAt, this.automaticAttempts)
-    })().catch(error => { if (!signal.aborted) throw error }).finally(() => { this.checking = false; this.checkPromise = null; this.checkAbort = null; this.checkNames = null })
+      if (this.abort.signal.aborted || names.every(name => controllers.get(name).signal.aborted)) return
+      // A result can arrive before a sibling settles and be cancelled in between.
+      this.rows = next.map((row, i) => controllers.get(row.name)?.signal.aborted ? rows[i] : row)
+      for (const name of names) {
+        if (controllers.get(name).signal.aborted) continue
+        if (attempts.has(name)) this.lastCheckAttempts.set(name, attempts.get(name))
+        else this.lastCheckAttempts.delete(name)
+      }
+      this.checkedAt = this.now()
+      await this.store.saveCache(this.rows, this.checkedAt, this.automaticAttempts)
+    })().finally(() => { this.checking = false; this.checkPromise = null; this.backgroundChecks = null; this.checkNames = null })
     await this.checkPromise
     return this.snapshot()
   }
-  async refreshOne(name) {
+  async refreshOne(name, automatic = false) {
     if (!Object.hasOwn(PACKAGES, name)) throw new Error('unknown-package')
-    if (this.checkGate) { await this.checkGate; return this.refreshOne(name) }
+    if (this.checkGate) { await this.checkGate; return this.refreshOne(name, automatic) }
     let finish
     this.checkGate = new Promise(resolve => { finish = resolve })
     try {
@@ -167,7 +180,15 @@ export class UpdateCoordinator {
       const rows = await this.current()
       const index = rows.findIndex(row => row.name === name && row.sourceKind === 'registry' && !row.bundledBy)
       if (index < 0) return null
-      const signal = this.abort.signal
+      let signal = this.abort.signal
+      if (automatic) {
+        const controller = new AbortController()
+        this.backgroundChecks = new Map([[name, controller]])
+        signal = AbortSignal.any([signal, controller.signal])
+        const state = await this.store.read()
+        if (state.error || !packagePreferences(state.value, name).checkEnabled) throw new Error('checks-disabled')
+      }
+      signal.throwIfAborted()
       const next = rows.map(row => ({ ...row }))
       const target = { ...next[index] }
       let source
@@ -181,6 +202,7 @@ export class UpdateCoordinator {
         this.rows = next
         throw error
       }
+      signal.throwIfAborted()
       try {
         const release = { ...releaseOf(name, source.document, this.runtimeVersion), registry: source.registry }
         target.release = release
@@ -207,6 +229,7 @@ export class UpdateCoordinator {
       await this.store.saveCache(next, this.checkedAt, this.automaticAttempts)
       return target
     } finally {
+      this.backgroundChecks = null
       this.checkGate = null
       finish()
     }
@@ -238,7 +261,7 @@ export class UpdateCoordinator {
     if (row.bundledBy) throw new Error('managed-by-suite')
     if (!row.release) throw new Error('check-first')
     if (this.now() - (row.checkedAt ?? 0) > PLAN_MAX_AGE || row.release.version !== input.version) {
-      await this.refreshOne(row.name)
+      await this.refreshOne(row.name, mode === 'automatic')
       row = this.rows.find(item => item.name === input.name)
       if (!row || row.sourceKind !== 'registry') throw new Error('source-not-registry')
       if (row.bundledBy) throw new Error('managed-by-suite')
@@ -356,7 +379,7 @@ export class UpdateCoordinator {
     let row = this.rows.find(item => this.automaticAttempts[item.name] !== item.release?.version && (this.now() - (item.checkedAt ?? 0) <= PLAN_MAX_AGE || this.now() - (this.lastAutoRefresh.get(item.name) ?? -Infinity) >= 5 * 60 * 1000) && eligibleAuto(item, packagePreferences(prefs.value, item.name), this.now(), activity, clients, this.pendingRestart))
     if (row && this.now() - (row.checkedAt ?? 0) > PLAN_MAX_AGE) {
       this.lastAutoRefresh.set(row.name, this.now())
-      try { await this.refreshOne(row.name) } catch { return }
+      try { await this.refreshOne(row.name, true) } catch { return }
       ;[activity, clients] = await Promise.all([this.activity(), this.clientStates()])
       prefs = await this.store.read()
       if (prefs.error || !this.autoReady(this.rows) || this.rows.some(item => item.enabled && item.loadError)) return
@@ -364,5 +387,5 @@ export class UpdateCoordinator {
     }
     if (row) await this.start({ name: row.name, version: row.release.version }, 'automatic')
   }
-  async dispose() { this.abort.abort(); if (this.job && ['verifying', 'installing', 'cancelling'].includes(this.job.state)) await this.cancel(this.job.id).catch(() => {}); await Promise.allSettled([this.jobPromise, this.checkPromise].filter(Boolean)) }
+  async dispose() { this.abort.abort(); if (this.job && ['verifying', 'installing', 'cancelling'].includes(this.job.state)) await this.cancel(this.job.id).catch(() => {}); await Promise.allSettled([this.jobPromise, this.checkPromise, this.checkGate].filter(Boolean)) }
 }

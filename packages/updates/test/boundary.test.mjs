@@ -129,7 +129,7 @@ test('legacy-first loading hands over one controller after its current install a
   effects.forEach(fn => fn()); assert.equal(old.refs.size, 1)
 })
 
-for (const revision of [2, 5]) test(`an upgraded Host coordinator waits for revision ${revision} and inherits participants`, async t => {
+for (const revision of [2, 5, 7]) test(`an upgraded Host coordinator waits for revision ${revision} and inherits participants`, async t => {
   const { registerUpdates } = await import('../lib/index.js')
   const key = Symbol.for('stardustlc.plugin-updates.host.v1')
   const previousPool = globalThis[key]

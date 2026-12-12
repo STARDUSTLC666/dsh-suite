@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { UpdateCoordinator } from '../lib/coordinator.js'
 import { UpdateStore } from '../lib/store.js'
 import { NativeInstaller } from '../lib/installer.js'
-import { DEFAULT_PREFERENCES, CHECK_INTERVAL, PLAN_MAX_AGE, packagePreferences, targets, releaseOf, eligibleAuto, SUITE } from '../lib/policy.js'
+import { PACKAGES, DEFAULT_PREFERENCES, CHECK_INTERVAL, PLAN_MAX_AGE, packagePreferences, targets, releaseOf, eligibleAuto, SUITE } from '../lib/policy.js'
 
 const integrity = 'sha512-' + Buffer.alloc(64, 7).toString('base64')
 const version = (name, value = '0.6.2') => ({ 'dist-tags': { latest: value }, versions: { [value]: { name, version: value, dsh: { bundle: { patch: './cordis.patch.yml' } }, dist: { integrity }, engines: { node: '>=22', dsh: '>=0.2.1-rc.3' } } } })
@@ -408,4 +408,77 @@ test('tick refreshes stale PLAN_MAX_AGE metadata for idle autoInstall packages w
   assert.equal(f.calls.length, 1)
   assert.equal(f.calls[0].release.version, '0.6.3')
   assert.equal(f.coordinator.job.state, 'complete')
+})
+
+test('disabling individual background reads leaves siblings intact and ignores late and queued results', async t => {
+  const f = await fixture(t, { bundles: [bundle(), bundle('dsh-ppt'), bundle('dsh-email')] })
+  const requests = new Map(), ready = Promise.withResolvers(), done = Promise.withResolvers()
+  f.registry.metadata = async (name, signal) => {
+    requests.set(name, signal)
+    if (requests.size === 2) ready.resolve()
+    await done.promise
+    return { document: version(name), registry: 'https://registry.npmjs.org' }
+  }
+  const checking = f.coordinator.check(false)
+  await ready.promise
+  await f.coordinator.changePreferences({ name: 'dsh-cite', revision: 0, changes: { checkEnabled: false } })
+  await f.coordinator.changePreferences({ name: 'dsh-email', revision: 1, changes: { checkEnabled: false } })
+  done.resolve()
+  await checking
+  assert.equal(requests.get('dsh-cite').aborted, true)
+  assert.equal(requests.get('dsh-ppt').aborted, false)
+  assert.equal(requests.has('dsh-email'), false)
+  const cache = await f.store.readCache()
+  assert.deepEqual(cache.rows.filter(row => row.checkedAt).map(row => row.name), ['dsh-ppt'])
+  assert.equal(cache.rows[1].available, true)
+})
+
+test('disabling background checks leaves a one-off user request running', async t => {
+  const f = await fixture(t), ready = Promise.withResolvers(), done = Promise.withResolvers()
+  f.registry.metadata = async (name, signal) => {
+    ready.resolve(signal)
+    await done.promise
+    return { document: version(name) }
+  }
+  const checking = f.coordinator.check(true, 'dsh-cite')
+  const signal = await ready.promise
+  await f.coordinator.changePreferences({ name: 'dsh-cite', revision: 0, changes: { checkEnabled: false } })
+  done.resolve()
+  await checking
+  assert.equal(signal.aborted, false)
+  assert.equal(f.coordinator.rows[0].available, true)
+})
+
+test('the full package inventory survives restart and malformed cache rows cannot prevent startup', async t => {
+  const f = await fixture(t)
+  const rows = Object.keys(PACKAGES).map(name => bundle(name))
+  await f.store.saveCache(rows, f.state.now)
+  await f.coordinator.initialize()
+  assert.equal(f.coordinator.rows.length, rows.length)
+  await f.store.saveCache([null, {}, { name: ['dsh-cite'] }, bundle()], f.state.now)
+  await f.coordinator.initialize()
+  assert.deepEqual(f.coordinator.rows, [bundle()])
+})
+
+test('disabling checks discards a late automatic refresh even when transport ignores cancellation', async t => {
+  const f = await fixture(t)
+  await optIn(f)
+  await f.coordinator.check(true)
+  const before = f.coordinator.rows[0].checkedAt
+  f.state.now += PLAN_MAX_AGE + 1000
+  f.coordinator.clients.set(fresh(f.state.now).id, fresh(f.state.now))
+  const ready = Promise.withResolvers(), done = Promise.withResolvers()
+  f.registry.metadata = async (name, signal) => {
+    ready.resolve(signal)
+    await done.promise
+    return { document: version(name, '0.6.3') }
+  }
+  const tick = f.coordinator.tick()
+  const signal = await ready.promise
+  await f.coordinator.changePreferences({ name: 'dsh-cite', revision: 1, changes: { checkEnabled: false } })
+  done.resolve()
+  await tick
+  assert.equal(signal.aborted, true)
+  assert.equal((await f.store.readCache()).rows[0].checkedAt, before)
+  assert.equal(f.calls.length, 0)
 })
