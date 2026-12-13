@@ -1,5 +1,12 @@
 # 更新记录
 
+## 0.16.2 (2026-12-13)
+
+- 演示文稿升级至 1.3.0。新建时可预览 24 套主题，窄屏也能编辑、保存和导出。新版优化封面、连续指标页和要点回顾，并修复回导时指标散成列表、页码混入正文的问题。
+- 其余 17 个组件版本不变。PPT 工具仍按会话加载，套件继续统一更新。
+- Update dsh-ppt to 1.3.0 with 24 theme previews, narrow-screen editing, editable covers and a new recap layout. Reimporting a deck preserves metric groups and omits repeated titles and page numbers.
+- The other 17 components keep their versions. PPT tools still load per conversation and Suite remains the single update target.
+
 ## 0.16.1 (2026-12-12)
 
 - 同步 16 个组件，保留 Email 1.1.4 和 RSS 0.14.0。修复 SQLite 表和生成列缺失、语音分段误拆数字、日历草稿取消、DOI 链接和清缓存后旧请求回写问题。更新检查可独立取消。单独安装的插件独立更新，套件中的组件仍随整包升级。
