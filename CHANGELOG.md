@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.16.7 (2026-12-13)
+
+- 更新 Cite 引文库至 0.15.0。文本和 BibTeX 默认按勾选范围导出，完整备份单独列出。窄屏打开列表，导入可核对重复数。其余 17 个插件版本保持不变。
+- Cite 0.15.0 exports checked references by default for text and BibTeX. Full backups have a separate control. Narrow panels open in List and imports summarize duplicates. The other 17 plugin versions are unchanged.
+
 ## 0.16.6 (2026-12-13)
 
 - 更新 Remotion 0.14.0 和 HyperFrames 0.15.0。可从模板开始，查看与导出一致的图文布局、检查每张图的字幕，并在导出前修正轮播时长。其余 16 个插件版本保持不变。

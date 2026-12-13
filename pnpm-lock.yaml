@@ -18,8 +18,8 @@ importers:
         specifier: 0.22.0
         version: 0.22.0
       dsh-cite:
-        specifier: 0.14.1
-        version: 0.14.1
+        specifier: 0.15.0
+        version: 0.15.0
       dsh-code-security:
         specifier: 0.10.6
         version: 0.10.6
@@ -294,8 +294,8 @@ packages:
     resolution: {integrity: sha512-kp+13qhSA2WiHTZd3G8pxJa43KogYFp514MaYFateQvoRzs6vnIlLREEqcCaMz9OnNXWfBlr9B6gt+j6eSujTw==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  dsh-cite@0.14.1:
-    resolution: {integrity: sha512-CgTu7e6VIXY7Q2GoLt+ifcReTjMtWP6BMq22bSO5DTicYGRwFABOFnZJNajsXDEQ8VGGgCrY/XeJq1D1EDCxsA==}
+  dsh-cite@0.15.0:
+    resolution: {integrity: sha512-kgBXKKuxpHuf7Vs9zEz1oTImvmsenE5VtqbXvLS0wBRDrs7ZimoKzW9tMQsZUXKXjwlFzl1wWMsLsm87fxdzzw==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
   dsh-code-security@0.10.6:
@@ -994,7 +994,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  dsh-cite@0.14.1:
+  dsh-cite@0.15.0:
     dependencies:
       '@citation-js/core': 0.9.0
       '@citation-js/plugin-bibtex': 0.9.0(@citation-js/core@0.9.0)
