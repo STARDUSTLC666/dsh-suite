@@ -2,9 +2,9 @@
 
 # dsh-suite
 
-> **DeepSeek Harness 生态插件组合包（STARDUSTLC）：一次安装 18 个独立插件，统一管理默认配置、工作台体验与版本升级。**
+> **一次安装 18 个 DeepSeek Harness 插件，按需启用，统一升级。**
 
-覆盖办公流、媒体工坊、研发运维与消息通知四大产品线，适配 DeepSeek Harness `>=0.2.2-rc.3`；所有组件均可在组合包内一键启用，也可按需单独安装。
+用邮件和日历安排工作，把资料做成幻灯片或视频，再把进度发到钉钉或 Slack。套件也包含数据库、Docker 和代码检查工具。只需要其中几项时，可以从下方清单进入对应仓库单独安装。 需要 DSH `>=0.2.2-rc.3`。
 
 [![npm](https://img.shields.io/npm/v/@stardustlc/dsh-suite)](https://www.npmjs.com/package/@stardustlc/dsh-suite) [![downloads](https://raw.githubusercontent.com/STARDUSTLC666/dsh-suite/npm-downloads/assets/dsh-suite-downloads.svg)](https://www.npmjs.com/package/@stardustlc/dsh-suite) [![total downloads](https://raw.githubusercontent.com/STARDUSTLC666/dsh-suite/npm-downloads/assets/dsh-suite-total-downloads.svg)](https://www.npmjs.com/package/@stardustlc/dsh-suite)
 

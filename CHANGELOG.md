@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.16.5 (2026-12-13)
+
+- 日历更新至 0.22.0，点「+N」可查看当天全部日程，支持在当前视图搜索标题和地点。窄屏月历显示日程数量，周视图定位到选中日。其余 17 个插件版本保持不变。
+- Calendar 0.22.0 opens the full day from +N and searches visible events by title or location. Narrow month grids show event counts, and Week view scrolls to the selected date. The other 17 plugins keep their versions.
+
 ## 0.16.4 (2026-12-13)
 
 - 邮件 1.2.1 支持按收件人、正文摘要和修改时间区分同名草稿，并恢复部分 Web 版本的邮件和草稿勾选框。

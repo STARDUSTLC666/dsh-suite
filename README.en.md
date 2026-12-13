@@ -2,9 +2,9 @@
 
 # dsh-suite
 
-> **STARDUSTLC plugin bundle for DeepSeek Harness: install 18 standalone plugins in one step with shared defaults, cohesive workbenches, and unified updates.**
+> **Install 18 DeepSeek Harness plugins together, enable what you need and update them as a set.**
 
-Covers Office, Media, DevOps, and Notifications for DeepSeek Harness `>=0.2.2-rc.3`. Every plugin works inside the bundle or as an independent install.
+Manage email and meetings, turn documents into slides or videos, and share updates in DingTalk or Slack. The bundle also includes database, Docker and code security checks. For a smaller setup, follow the individual repository links below and install only the plugins you need. Requires DSH `>=0.2.2-rc.3`.
 
 [![npm](https://img.shields.io/npm/v/@stardustlc/dsh-suite)](https://www.npmjs.com/package/@stardustlc/dsh-suite) [![downloads](https://raw.githubusercontent.com/STARDUSTLC666/dsh-suite/npm-downloads/assets/dsh-suite-downloads.svg)](https://www.npmjs.com/package/@stardustlc/dsh-suite) [![total downloads](https://raw.githubusercontent.com/STARDUSTLC666/dsh-suite/npm-downloads/assets/dsh-suite-total-downloads.svg)](https://www.npmjs.com/package/@stardustlc/dsh-suite)
 
