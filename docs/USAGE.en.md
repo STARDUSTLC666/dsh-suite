@@ -98,7 +98,7 @@ The end-to-end check requires npm access, an official DSH CLI, FFmpeg and ffprob
 
 ```bash
 npm pack --ignore-scripts
-pnpm verify:demand --cli /path/to/@deepseek-ai/dsh/lib/bin.js --tarball ./stardustlc-dsh-suite-0.16.3.tgz --report ../.harness-validation/demand.json
+pnpm verify:demand --cli /path/to/@deepseek-ai/dsh/lib/bin.js --tarball ./stardustlc-dsh-suite-0.16.4.tgz --report ../.harness-validation/demand.json
 ```
 
 ```bash

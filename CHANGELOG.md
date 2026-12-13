@@ -1,5 +1,11 @@
 # 更新记录
 
+## 0.16.4 (2026-12-13)
+
+- 邮件 1.2.1 支持按收件人、正文摘要和修改时间区分同名草稿，并恢复部分 Web 版本的邮件和草稿勾选框。
+- RSS 0.15.0 在订阅后直接显示近期文章。阅读器可切换上下篇、查看进度和原地重试。其他 16 个插件版本保持不变。
+- Email 1.2.1 distinguishes drafts with matching subjects and restores hidden checkboxes. RSS 0.15.0 shows headlines as soon as a subscription is saved, with article navigation, progress and retry in the reader. The other 16 components keep their versions.
+
 ## 0.16.3 (2026-12-13)
 
 - 邮件更新至 1.2.0。新用户可直接添加邮箱或进入本地通讯录。没有账号时打开收件箱不再报错。
