@@ -30,8 +30,8 @@ importers:
         specifier: 0.4.11
         version: 0.4.11
       dsh-email:
-        specifier: 1.1.4
-        version: 1.1.4
+        specifier: 1.2.0
+        version: 1.2.0
       dsh-ffmpeg:
         specifier: 0.7.24
         version: 0.7.24
@@ -60,8 +60,8 @@ importers:
         specifier: 0.9.6
         version: 0.9.6(@types/node@26.5.1)
       dsh-voice:
-        specifier: 0.11.6
-        version: 0.11.6
+        specifier: 0.12.0
+        version: 0.12.0
     devDependencies:
       js-yaml:
         specifier: ^4.1.0
@@ -310,8 +310,8 @@ packages:
     resolution: {integrity: sha512-VkmVHOeyKAA4kz62unbWxE3EkRsM7P/HWixFHHkaU8fZk9VYfgFQkBpDcOtolIBdQWgDnXkyF4lDK75oPlBqJw==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  dsh-email@1.1.4:
-    resolution: {integrity: sha512-ETSpA9SInWrE8dKUql2/XzjM0WY1JJwGVmHSp/o/euoy8Pjp5fE1+XtosjOLHL9oWmHI1zrwynQGHz6pB7MrUg==}
+  dsh-email@1.2.0:
+    resolution: {integrity: sha512-iJAie2cCcEGfVpadjSmFMvVORghW5i07MXZ7S6NiThGTDnKcrOvJTZkTutiHri9nYPUxObaQ4yDokKQeVz1NmQ==}
     engines: {dsh: '>=0.2.2-rc.1', node: ^22.19.0 || >=24.0.0}
 
   dsh-ffmpeg@0.7.24:
@@ -355,8 +355,8 @@ packages:
     resolution: {integrity: sha512-E6f9upxS1B+pLjYKaKzkhA96JoZX13YKzpS2HdaB+xrs5+pSIc9frftPZpa1cVVa+93lqvvYFvxXo4sxN2c01A==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  dsh-voice@0.11.6:
-    resolution: {integrity: sha512-vKshf0/bXLFmHfXDZzouAFwrC9CgAWCwTdFuiBOEMsi8adBqN33T/O07coYC/xPD6GDIa+d3fb8UyIgjbzxJqQ==}
+  dsh-voice@0.12.0:
+    resolution: {integrity: sha512-aXhXM28IG8333vBx1SJ7W9H5uiJ3+y3H6h3JfCideuXqezpidTevyVWFzgNF9qHRWAul/L41ce+F2Y/ZJq2VWQ==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
   encoding-japanese@2.4.0:
@@ -1021,7 +1021,7 @@ snapshots:
     dependencies:
       '@stardustlc/dsh-updates': 0.2.12
 
-  dsh-email@1.1.4:
+  dsh-email@1.2.0:
     dependencies:
       '@deepseek-ai/schemastery': 3.18.3
       '@stardustlc/dsh-updates': 0.2.12
@@ -1100,7 +1100,7 @@ snapshots:
       - '@types/node'
       - pg-native
 
-  dsh-voice@0.11.6:
+  dsh-voice@0.12.0:
     dependencies:
       '@stardustlc/dsh-updates': 0.2.12
       https-proxy-agent: 9.1.0

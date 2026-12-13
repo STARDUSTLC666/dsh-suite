@@ -1,5 +1,11 @@
 # 更新记录
 
+## 0.16.3 (2026-12-13)
+
+- 邮件更新至 1.2.0。新用户可直接添加邮箱或进入本地通讯录。没有账号时打开收件箱不再报错。
+- 语音更新至 0.12.0。人设和音色可以一起筛选，支持试听、暂停和继续播放。进入试配台时保留台词，使用所选人设的语速和音调。其他 16 个组件版本不变。
+- Email 1.2.0 opens account setup or local contacts on a fresh profile. Voice 0.12.0 lets you filter voices and personas together, pause and resume auditions, and apply a preset without replacing the script. The other 16 components keep their versions.
+
 ## 0.16.2 (2026-12-13)
 
 - 演示文稿升级至 1.3.0。新建时可预览 24 套主题，窄屏也能编辑、保存和导出。新版优化封面、连续指标页和要点回顾，并修复回导时指标散成列表、页码混入正文的问题。
