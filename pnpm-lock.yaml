@@ -39,8 +39,8 @@ importers:
         specifier: 0.5.4
         version: 0.5.4
       dsh-hyperframes:
-        specifier: 0.14.11
-        version: 0.14.11
+        specifier: 0.15.0
+        version: 0.15.0
       dsh-minimal-ptc:
         specifier: 0.6.26
         version: 0.6.26
@@ -48,8 +48,8 @@ importers:
         specifier: 1.3.0
         version: 1.3.0
       dsh-remotion:
-        specifier: 0.13.10
-        version: 0.13.10
+        specifier: 0.14.0
+        version: 0.14.0
       dsh-rss:
         specifier: 0.15.0
         version: 0.15.0
@@ -322,8 +322,8 @@ packages:
     resolution: {integrity: sha512-CNu34OhLC9JJmKAOaxpbQIJZTtYZNPk1rnSPKkHwfjFdLJGPLJlnifLajruE0sJlqSweCiyHTAjHnZMJwKMa2A==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  dsh-hyperframes@0.14.11:
-    resolution: {integrity: sha512-QQu5dZZdsRmwKxmUcbaxKJYiWQlGoOJe9bJm8wI2rETW8OHm0FJmPIzqHZ66xxy/gS9pyOf5D0p/z7gFWd+QPw==}
+  dsh-hyperframes@0.15.0:
+    resolution: {integrity: sha512-6QjjVmrt0q81IKItWl2RegWWZ2iz1hn+KBgcKYENIuYVZpIXNhFybBazvGKsKNArrKpWjtraexWrO0IY6ucVMw==}
     engines: {dsh: '>=0.2.2-rc.1', node: ^22.19.0 || >=24.0.0}
 
   dsh-minimal-ptc@0.6.26:
@@ -339,8 +339,8 @@ packages:
       '@deepseek-ai/libreoffice-kit':
         optional: true
 
-  dsh-remotion@0.13.10:
-    resolution: {integrity: sha512-tJ3u6P7gi9Tu8/V0DQEct6GDPPcDa/URsgfPhEM3pP6ySnMnXafdytmUatCnykUe6OA9u/U5tVMsZN7DLgiZxg==}
+  dsh-remotion@0.14.0:
+    resolution: {integrity: sha512-Jl2eoz9z+QjSZ8+J0tfrqMXoVLqH8Ldw7HoXoYpL0HNcyU1INpCcNAH8b/ITiuNzhwb7OndXoE7b2L7zjF6J1g==}
     engines: {dsh: '>=0.2.2-rc.1', node: ^22.19.0 || >=24.0.0}
 
   dsh-rss@0.15.0:
@@ -1046,7 +1046,7 @@ snapshots:
       '@stardustlc/dsh-updates': 0.2.12
       proper-lockfile: 4.1.2
 
-  dsh-hyperframes@0.14.11:
+  dsh-hyperframes@0.15.0:
     dependencies:
       '@stardustlc/dsh-updates': 0.2.12
       fflate: 0.8.3
@@ -1067,7 +1067,7 @@ snapshots:
       latex-utensils: 7.0.0
       zod: 4.6.6
 
-  dsh-remotion@0.13.10:
+  dsh-remotion@0.14.0:
     dependencies:
       '@stardustlc/dsh-updates': 0.2.12
       fflate: 0.8.3

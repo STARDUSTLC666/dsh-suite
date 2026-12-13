@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.16.6 (2026-12-13)
+
+- 更新 Remotion 0.14.0 和 HyperFrames 0.15.0。可从模板开始，查看与导出一致的图文布局、检查每张图的字幕，并在导出前修正轮播时长。其余 16 个插件版本保持不变。
+- Remotion 0.14.0 and HyperFrames 0.15.0 add visual template selection, shared preview and export layout settings, caption checks and a quick fix for short slide durations. The other 16 plugin versions are unchanged.
+
 ## 0.16.5 (2026-12-13)
 
 - 日历更新至 0.22.0，点「+N」可查看当天全部日程，支持在当前视图搜索标题和地点。窄屏月历显示日程数量，周视图定位到选中日。其余 17 个插件版本保持不变。
