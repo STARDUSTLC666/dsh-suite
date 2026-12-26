@@ -1,233 +1,233 @@
 {
   "schemaVersion": 4,
-  "source": "https://api.npmjs.org/downloads/point/2026-11-25:2026-12-24/",
+  "source": "https://api.npmjs.org/downloads/point/2026-11-26:2026-12-25/",
   "sources": [
-    "https://api.npmjs.org/downloads/point/2026-11-25:2026-12-24/",
-    "https://registry.npmmirror.com/downloads/point/2026-11-25:2026-12-24/"
+    "https://api.npmjs.org/downloads/point/2026-11-26:2026-12-25/",
+    "https://registry.npmmirror.com/downloads/point/2026-11-26:2026-12-25/"
   ],
   "window": {
-    "start": "2026-11-25",
-    "end": "2026-12-24"
+    "start": "2026-11-26",
+    "end": "2026-12-25"
   },
   "entries": {
     "dsh-blender-studio": {
       "package": "dsh-blender-studio",
-      "downloads": 4629,
-      "start": "2026-11-25",
-      "end": "2026-12-24",
+      "downloads": 4332,
+      "start": "2026-11-26",
+      "end": "2026-12-25",
       "sources": {
-        "npm": 3991,
-        "npmmirror": 638
+        "npm": 3718,
+        "npmmirror": 614
       }
     },
     "dsh-calendar": {
       "package": "dsh-calendar",
-      "downloads": 9731,
-      "start": "2026-11-25",
-      "end": "2026-12-24",
+      "downloads": 9448,
+      "start": "2026-11-26",
+      "end": "2026-12-25",
       "sources": {
-        "npm": 8592,
-        "npmmirror": 1139
+        "npm": 8348,
+        "npmmirror": 1100
       }
     },
     "dsh-cite": {
       "package": "dsh-cite",
-      "downloads": 59597,
-      "start": "2026-11-25",
-      "end": "2026-12-24",
+      "downloads": 58469,
+      "start": "2026-11-26",
+      "end": "2026-12-25",
       "sources": {
-        "npm": 57367,
-        "npmmirror": 2230
+        "npm": 56271,
+        "npmmirror": 2198
       }
     },
     "dsh-code-security": {
       "package": "dsh-code-security",
-      "downloads": 5798,
-      "start": "2026-11-25",
-      "end": "2026-12-24",
+      "downloads": 5345,
+      "start": "2026-11-26",
+      "end": "2026-12-25",
       "sources": {
-        "npm": 5113,
-        "npmmirror": 685
+        "npm": 4692,
+        "npmmirror": 653
       }
     },
     "dsh-codex-port": {
       "package": "dsh-codex-port",
-      "downloads": 5199,
-      "start": "2026-11-25",
-      "end": "2026-12-24",
+      "downloads": 4768,
+      "start": "2026-11-26",
+      "end": "2026-12-25",
       "sources": {
-        "npm": 4638,
-        "npmmirror": 561
+        "npm": 4225,
+        "npmmirror": 543
       }
     },
     "dsh-computer-use": {
       "package": "deepseek-computer-use",
-      "downloads": 5248,
-      "start": "2026-11-25",
-      "end": "2026-12-24",
+      "downloads": 5168,
+      "start": "2026-11-26",
+      "end": "2026-12-25",
       "sources": {
-        "npm": 4536,
-        "npmmirror": 712
+        "npm": 4462,
+        "npmmirror": 706
       }
     },
     "dsh-dingtalk": {
       "package": "dsh-dingtalk",
-      "downloads": 4631,
-      "start": "2026-11-25",
-      "end": "2026-12-24",
+      "downloads": 4443,
+      "start": "2026-11-26",
+      "end": "2026-12-25",
       "sources": {
-        "npm": 4139,
-        "npmmirror": 492
+        "npm": 3961,
+        "npmmirror": 482
       }
     },
     "dsh-docker": {
       "package": "@stardustlc/dsh-docker",
-      "downloads": 4735,
-      "start": "2026-11-25",
-      "end": "2026-12-24",
+      "downloads": 4482,
+      "start": "2026-11-26",
+      "end": "2026-12-25",
       "sources": {
-        "npm": 4272,
-        "npmmirror": 463
+        "npm": 4027,
+        "npmmirror": 455
       }
     },
     "dsh-dream": {
       "package": "@stardustlc/dsh-dream",
-      "downloads": 7051,
-      "start": "2026-11-25",
-      "end": "2026-12-24",
+      "downloads": 6741,
+      "start": "2026-11-26",
+      "end": "2026-12-25",
       "sources": {
-        "npm": 5980,
-        "npmmirror": 1071
+        "npm": 5711,
+        "npmmirror": 1030
       }
     },
     "dsh-email": {
       "package": "dsh-email",
-      "downloads": 18333,
-      "start": "2026-11-25",
-      "end": "2026-12-24",
+      "downloads": 17755,
+      "start": "2026-11-26",
+      "end": "2026-12-25",
       "sources": {
-        "npm": 15122,
-        "npmmirror": 3211
+        "npm": 14607,
+        "npmmirror": 3148
       }
     },
     "dsh-ffmpeg": {
       "package": "dsh-ffmpeg",
-      "downloads": 18012,
-      "start": "2026-11-25",
-      "end": "2026-12-24",
+      "downloads": 17766,
+      "start": "2026-11-26",
+      "end": "2026-12-25",
       "sources": {
-        "npm": 14191,
-        "npmmirror": 3821
+        "npm": 13976,
+        "npmmirror": 3790
       }
     },
     "dsh-flakefinder": {
       "package": "dsh-flakefinder",
-      "downloads": 4567,
-      "start": "2026-11-25",
-      "end": "2026-12-24",
+      "downloads": 4319,
+      "start": "2026-11-26",
+      "end": "2026-12-25",
       "sources": {
-        "npm": 4065,
-        "npmmirror": 502
+        "npm": 3833,
+        "npmmirror": 486
       }
     },
     "dsh-hyperframes": {
       "package": "dsh-hyperframes",
-      "downloads": 18472,
-      "start": "2026-11-25",
-      "end": "2026-12-24",
+      "downloads": 18106,
+      "start": "2026-11-26",
+      "end": "2026-12-25",
       "sources": {
-        "npm": 15252,
-        "npmmirror": 3220
+        "npm": 14926,
+        "npmmirror": 3180
       }
     },
     "dsh-minimal-ptc": {
       "package": "dsh-minimal-ptc",
-      "downloads": 4570,
-      "start": "2026-11-25",
-      "end": "2026-12-24",
+      "downloads": 4330,
+      "start": "2026-11-26",
+      "end": "2026-12-25",
       "sources": {
-        "npm": 4090,
-        "npmmirror": 480
+        "npm": 3860,
+        "npmmirror": 470
       }
     },
     "dsh-ppt": {
       "package": "dsh-ppt",
-      "downloads": 71153,
-      "start": "2026-11-25",
-      "end": "2026-12-24",
+      "downloads": 70261,
+      "start": "2026-11-26",
+      "end": "2026-12-25",
       "sources": {
-        "npm": 55271,
-        "npmmirror": 15882
+        "npm": 54631,
+        "npmmirror": 15630
       }
     },
     "dsh-remotion": {
       "package": "dsh-remotion",
-      "downloads": 20577,
-      "start": "2026-11-25",
-      "end": "2026-12-24",
+      "downloads": 20168,
+      "start": "2026-11-26",
+      "end": "2026-12-25",
       "sources": {
-        "npm": 16077,
-        "npmmirror": 4500
+        "npm": 15719,
+        "npmmirror": 4449
       }
     },
     "dsh-rss": {
       "package": "dsh-rss",
-      "downloads": 5578,
-      "start": "2026-11-25",
-      "end": "2026-12-24",
+      "downloads": 5409,
+      "start": "2026-11-26",
+      "end": "2026-12-25",
       "sources": {
-        "npm": 4968,
-        "npmmirror": 610
+        "npm": 4861,
+        "npmmirror": 548
       }
     },
     "dsh-review": {
       "package": "@stardustlc/dsh-review",
-      "downloads": 2720,
-      "start": "2026-11-25",
-      "end": "2026-12-24",
+      "downloads": 2519,
+      "start": "2026-11-26",
+      "end": "2026-12-25",
       "sources": {
-        "npm": 2363,
-        "npmmirror": 357
+        "npm": 2175,
+        "npmmirror": 344
       }
     },
     "dsh-slack": {
       "package": "dsh-slack",
-      "downloads": 4980,
-      "start": "2026-11-25",
-      "end": "2026-12-24",
+      "downloads": 4905,
+      "start": "2026-11-26",
+      "end": "2026-12-25",
       "sources": {
-        "npm": 4536,
-        "npmmirror": 444
+        "npm": 4462,
+        "npmmirror": 443
       }
     },
     "dsh-sql": {
       "package": "dsh-sql",
-      "downloads": 8121,
-      "start": "2026-11-25",
-      "end": "2026-12-24",
+      "downloads": 7562,
+      "start": "2026-11-26",
+      "end": "2026-12-25",
       "sources": {
-        "npm": 6902,
-        "npmmirror": 1219
+        "npm": 6411,
+        "npmmirror": 1151
       }
     },
     "dsh-suite": {
       "package": "@stardustlc/dsh-suite",
-      "downloads": 10904,
-      "start": "2026-11-25",
-      "end": "2026-12-24",
+      "downloads": 10405,
+      "start": "2026-11-26",
+      "end": "2026-12-25",
       "sources": {
-        "npm": 9508,
-        "npmmirror": 1396
+        "npm": 9035,
+        "npmmirror": 1370
       }
     },
     "dsh-voice": {
       "package": "dsh-voice",
-      "downloads": 11051,
-      "start": "2026-11-25",
-      "end": "2026-12-24",
+      "downloads": 10655,
+      "start": "2026-11-26",
+      "end": "2026-12-25",
       "sources": {
-        "npm": 9148,
-        "npmmirror": 1903
+        "npm": 8793,
+        "npmmirror": 1862
       }
     }
   },
@@ -235,489 +235,489 @@
   "totals": {
     "dsh-code-security": {
       "package": "dsh-code-security",
-      "downloads": 24115,
+      "downloads": 24263,
       "start": "2026-08-16",
-      "end": "2026-12-24",
+      "end": "2026-12-25",
       "createdAt": "2026-08-16T09:57:40.692Z",
       "sources": {
-        "npm": 21578,
-        "npmmirror": 2537
+        "npm": 21714,
+        "npmmirror": 2549
       },
       "segments": [
         {
           "start": "2026-08-16",
-          "end": "2026-12-24",
-          "downloads": 24115,
+          "end": "2026-12-25",
+          "downloads": 24263,
           "sources": {
-            "npm": 21578,
-            "npmmirror": 2537
-          }
-        }
-      ]
-    },
-    "dsh-calendar": {
-      "package": "dsh-calendar",
-      "downloads": 40290,
-      "start": "2026-08-13",
-      "end": "2026-12-24",
-      "createdAt": "2026-08-13T22:51:45.184Z",
-      "sources": {
-        "npm": 36814,
-        "npmmirror": 3476
-      },
-      "segments": [
-        {
-          "start": "2026-08-13",
-          "end": "2026-12-24",
-          "downloads": 40290,
-          "sources": {
-            "npm": 36814,
-            "npmmirror": 3476
+            "npm": 21714,
+            "npmmirror": 2549
           }
         }
       ]
     },
     "dsh-cite": {
       "package": "dsh-cite",
-      "downloads": 89248,
+      "downloads": 89611,
       "start": "2026-08-16",
-      "end": "2026-12-24",
+      "end": "2026-12-25",
       "createdAt": "2026-08-16T05:17:57.012Z",
       "sources": {
-        "npm": 82748,
-        "npmmirror": 6500
+        "npm": 83047,
+        "npmmirror": 6564
       },
       "segments": [
         {
           "start": "2026-08-16",
-          "end": "2026-12-24",
-          "downloads": 89248,
+          "end": "2026-12-25",
+          "downloads": 89611,
           "sources": {
-            "npm": 82748,
-            "npmmirror": 6500
+            "npm": 83047,
+            "npmmirror": 6564
           }
         }
       ]
     },
     "dsh-blender-studio": {
       "package": "dsh-blender-studio",
-      "downloads": 5717,
+      "downloads": 5861,
       "start": "2026-11-23",
-      "end": "2026-12-24",
+      "end": "2026-12-25",
       "createdAt": "2026-11-23T16:57:52.464Z",
       "sources": {
-        "npm": 5019,
-        "npmmirror": 698
+        "npm": 5144,
+        "npmmirror": 717
       },
       "segments": [
         {
           "start": "2026-11-23",
-          "end": "2026-12-24",
-          "downloads": 5717,
+          "end": "2026-12-25",
+          "downloads": 5861,
           "sources": {
-            "npm": 5019,
-            "npmmirror": 698
+            "npm": 5144,
+            "npmmirror": 717
           }
         }
       ]
     },
-    "dsh-codex-port": {
-      "package": "dsh-codex-port",
-      "downloads": 19933,
-      "start": "2026-08-14",
-      "end": "2026-12-24",
-      "createdAt": "2026-08-14T19:57:35.210Z",
-      "sources": {
-        "npm": 17903,
-        "npmmirror": 2030
-      },
-      "segments": [
-        {
-          "start": "2026-08-14",
-          "end": "2026-12-24",
-          "downloads": 19933,
-          "sources": {
-            "npm": 17903,
-            "npmmirror": 2030
-          }
-        }
-      ]
-    },
-    "dsh-dingtalk": {
-      "package": "dsh-dingtalk",
-      "downloads": 17593,
+    "dsh-calendar": {
+      "package": "dsh-calendar",
+      "downloads": 40415,
       "start": "2026-08-13",
-      "end": "2026-12-24",
-      "createdAt": "2026-08-13T22:50:11.179Z",
+      "end": "2026-12-25",
+      "createdAt": "2026-08-13T22:51:45.184Z",
       "sources": {
-        "npm": 15963,
-        "npmmirror": 1630
+        "npm": 36920,
+        "npmmirror": 3495
       },
       "segments": [
         {
           "start": "2026-08-13",
-          "end": "2026-12-24",
-          "downloads": 17593,
+          "end": "2026-12-25",
+          "downloads": 40415,
           "sources": {
-            "npm": 15963,
-            "npmmirror": 1630
+            "npm": 36920,
+            "npmmirror": 3495
           }
         }
       ]
     },
     "dsh-computer-use": {
       "package": "deepseek-computer-use",
-      "downloads": 14362,
+      "downloads": 14448,
       "start": "2026-10-18",
-      "end": "2026-12-24",
+      "end": "2026-12-25",
       "createdAt": "2026-10-18T01:54:03.171Z",
       "sources": {
-        "npm": 12733,
-        "npmmirror": 1629
+        "npm": 12811,
+        "npmmirror": 1637
       },
       "segments": [
         {
           "start": "2026-10-18",
-          "end": "2026-12-24",
-          "downloads": 14362,
+          "end": "2026-12-25",
+          "downloads": 14448,
           "sources": {
-            "npm": 12733,
-            "npmmirror": 1629
+            "npm": 12811,
+            "npmmirror": 1637
+          }
+        }
+      ]
+    },
+    "dsh-dingtalk": {
+      "package": "dsh-dingtalk",
+      "downloads": 17696,
+      "start": "2026-08-13",
+      "end": "2026-12-25",
+      "createdAt": "2026-08-13T22:50:11.179Z",
+      "sources": {
+        "npm": 16056,
+        "npmmirror": 1640
+      },
+      "segments": [
+        {
+          "start": "2026-08-13",
+          "end": "2026-12-25",
+          "downloads": 17696,
+          "sources": {
+            "npm": 16056,
+            "npmmirror": 1640
+          }
+        }
+      ]
+    },
+    "dsh-codex-port": {
+      "package": "dsh-codex-port",
+      "downloads": 20008,
+      "start": "2026-08-14",
+      "end": "2026-12-25",
+      "createdAt": "2026-08-14T19:57:35.210Z",
+      "sources": {
+        "npm": 17967,
+        "npmmirror": 2041
+      },
+      "segments": [
+        {
+          "start": "2026-08-14",
+          "end": "2026-12-25",
+          "downloads": 20008,
+          "sources": {
+            "npm": 17967,
+            "npmmirror": 2041
           }
         }
       ]
     },
     "dsh-docker": {
       "package": "@stardustlc/dsh-docker",
-      "downloads": 19126,
+      "downloads": 19189,
       "start": "2026-08-16",
-      "end": "2026-12-24",
+      "end": "2026-12-25",
       "createdAt": "2026-08-16T05:41:57.133Z",
       "sources": {
-        "npm": 17437,
-        "npmmirror": 1689
+        "npm": 17491,
+        "npmmirror": 1698
       },
       "segments": [
         {
           "start": "2026-08-16",
-          "end": "2026-12-24",
-          "downloads": 19126,
+          "end": "2026-12-25",
+          "downloads": 19189,
           "sources": {
-            "npm": 17437,
-            "npmmirror": 1689
+            "npm": 17491,
+            "npmmirror": 1698
           }
         }
       ]
     },
     "dsh-email": {
       "package": "dsh-email",
-      "downloads": 60372,
+      "downloads": 60810,
       "start": "2026-08-13",
-      "end": "2026-12-24",
+      "end": "2026-12-25",
       "createdAt": "2026-08-13T20:25:23.798Z",
       "sources": {
-        "npm": 51579,
-        "npmmirror": 8793
+        "npm": 51961,
+        "npmmirror": 8849
       },
       "segments": [
         {
           "start": "2026-08-13",
-          "end": "2026-12-24",
-          "downloads": 60372,
+          "end": "2026-12-25",
+          "downloads": 60810,
           "sources": {
-            "npm": 51579,
-            "npmmirror": 8793
+            "npm": 51961,
+            "npmmirror": 8849
           }
         }
       ]
     },
     "dsh-dream": {
       "package": "@stardustlc/dsh-dream",
-      "downloads": 28502,
+      "downloads": 28665,
       "start": "2026-08-31",
-      "end": "2026-12-24",
+      "end": "2026-12-25",
       "createdAt": "2026-08-31T11:59:21.654Z",
       "sources": {
-        "npm": 24728,
-        "npmmirror": 3774
+        "npm": 24879,
+        "npmmirror": 3786
       },
       "segments": [
         {
           "start": "2026-08-31",
-          "end": "2026-12-24",
-          "downloads": 28502,
+          "end": "2026-12-25",
+          "downloads": 28665,
           "sources": {
-            "npm": 24728,
-            "npmmirror": 3774
-          }
-        }
-      ]
-    },
-    "dsh-flakefinder": {
-      "package": "dsh-flakefinder",
-      "downloads": 19109,
-      "start": "2026-08-16",
-      "end": "2026-12-24",
-      "createdAt": "2026-08-16T05:17:31.554Z",
-      "sources": {
-        "npm": 17344,
-        "npmmirror": 1765
-      },
-      "segments": [
-        {
-          "start": "2026-08-16",
-          "end": "2026-12-24",
-          "downloads": 19109,
-          "sources": {
-            "npm": 17344,
-            "npmmirror": 1765
+            "npm": 24879,
+            "npmmirror": 3786
           }
         }
       ]
     },
     "dsh-ffmpeg": {
       "package": "dsh-ffmpeg",
-      "downloads": 60030,
+      "downloads": 60424,
       "start": "2026-08-14",
-      "end": "2026-12-24",
+      "end": "2026-12-25",
       "createdAt": "2026-08-14T19:36:36.660Z",
       "sources": {
-        "npm": 47333,
-        "npmmirror": 12697
+        "npm": 47636,
+        "npmmirror": 12788
       },
       "segments": [
         {
           "start": "2026-08-14",
-          "end": "2026-12-24",
-          "downloads": 60030,
+          "end": "2026-12-25",
+          "downloads": 60424,
           "sources": {
-            "npm": 47333,
-            "npmmirror": 12697
+            "npm": 47636,
+            "npmmirror": 12788
           }
         }
       ]
     },
-    "dsh-hyperframes": {
-      "package": "dsh-hyperframes",
-      "downloads": 58355,
-      "start": "2026-08-14",
-      "end": "2026-12-24",
-      "createdAt": "2026-08-14T20:42:53.748Z",
+    "dsh-flakefinder": {
+      "package": "dsh-flakefinder",
+      "downloads": 19167,
+      "start": "2026-08-16",
+      "end": "2026-12-25",
+      "createdAt": "2026-08-16T05:17:31.554Z",
       "sources": {
-        "npm": 47975,
-        "npmmirror": 10380
+        "npm": 17394,
+        "npmmirror": 1773
       },
       "segments": [
         {
-          "start": "2026-08-14",
-          "end": "2026-12-24",
-          "downloads": 58355,
+          "start": "2026-08-16",
+          "end": "2026-12-25",
+          "downloads": 19167,
           "sources": {
-            "npm": 47975,
-            "npmmirror": 10380
+            "npm": 17394,
+            "npmmirror": 1773
           }
         }
       ]
     },
     "dsh-minimal-ptc": {
       "package": "dsh-minimal-ptc",
-      "downloads": 19610,
+      "downloads": 19674,
       "start": "2026-08-16",
-      "end": "2026-12-24",
+      "end": "2026-12-25",
       "createdAt": "2026-08-16T13:30:27.672Z",
       "sources": {
-        "npm": 17979,
-        "npmmirror": 1631
+        "npm": 18032,
+        "npmmirror": 1642
       },
       "segments": [
         {
           "start": "2026-08-16",
-          "end": "2026-12-24",
-          "downloads": 19610,
+          "end": "2026-12-25",
+          "downloads": 19674,
           "sources": {
-            "npm": 17979,
-            "npmmirror": 1631
+            "npm": 18032,
+            "npmmirror": 1642
           }
         }
       ]
     },
     "dsh-ppt": {
       "package": "dsh-ppt",
-      "downloads": 176350,
+      "downloads": 177975,
       "start": "2026-08-16",
-      "end": "2026-12-24",
+      "end": "2026-12-25",
       "createdAt": "2026-08-16T05:16:59.034Z",
       "sources": {
-        "npm": 136136,
-        "npmmirror": 40214
+        "npm": 137391,
+        "npmmirror": 40584
       },
       "segments": [
         {
           "start": "2026-08-16",
-          "end": "2026-12-24",
-          "downloads": 176350,
+          "end": "2026-12-25",
+          "downloads": 177975,
           "sources": {
-            "npm": 136136,
-            "npmmirror": 40214
+            "npm": 137391,
+            "npmmirror": 40584
+          }
+        }
+      ]
+    },
+    "dsh-hyperframes": {
+      "package": "dsh-hyperframes",
+      "downloads": 58895,
+      "start": "2026-08-14",
+      "end": "2026-12-25",
+      "createdAt": "2026-08-14T20:42:53.748Z",
+      "sources": {
+        "npm": 48443,
+        "npmmirror": 10452
+      },
+      "segments": [
+        {
+          "start": "2026-08-14",
+          "end": "2026-12-25",
+          "downloads": 58895,
+          "sources": {
+            "npm": 48443,
+            "npmmirror": 10452
           }
         }
       ]
     },
     "dsh-remotion": {
       "package": "dsh-remotion",
-      "downloads": 64705,
+      "downloads": 65260,
       "start": "2026-08-14",
-      "end": "2026-12-24",
+      "end": "2026-12-25",
       "createdAt": "2026-08-14T20:42:23.205Z",
       "sources": {
-        "npm": 51502,
-        "npmmirror": 13203
+        "npm": 51953,
+        "npmmirror": 13307
       },
       "segments": [
         {
           "start": "2026-08-14",
-          "end": "2026-12-24",
-          "downloads": 64705,
+          "end": "2026-12-25",
+          "downloads": 65260,
           "sources": {
-            "npm": 51502,
-            "npmmirror": 13203
+            "npm": 51953,
+            "npmmirror": 13307
           }
         }
       ]
     },
     "dsh-rss": {
       "package": "dsh-rss",
-      "downloads": 24514,
+      "downloads": 24580,
       "start": "2026-08-14",
-      "end": "2026-12-24",
+      "end": "2026-12-25",
       "createdAt": "2026-08-14T11:41:08.716Z",
       "sources": {
-        "npm": 22204,
-        "npmmirror": 2310
+        "npm": 22263,
+        "npmmirror": 2317
       },
       "segments": [
         {
           "start": "2026-08-14",
-          "end": "2026-12-24",
-          "downloads": 24514,
+          "end": "2026-12-25",
+          "downloads": 24580,
           "sources": {
-            "npm": 22204,
-            "npmmirror": 2310
-          }
-        }
-      ]
-    },
-    "dsh-review": {
-      "package": "@stardustlc/dsh-review",
-      "downloads": 10739,
-      "start": "2026-10-17",
-      "end": "2026-12-24",
-      "createdAt": "2026-10-17T13:54:38.664Z",
-      "sources": {
-        "npm": 9820,
-        "npmmirror": 919
-      },
-      "segments": [
-        {
-          "start": "2026-10-17",
-          "end": "2026-12-24",
-          "downloads": 10739,
-          "sources": {
-            "npm": 9820,
-            "npmmirror": 919
-          }
-        }
-      ]
-    },
-    "dsh-sql": {
-      "package": "dsh-sql",
-      "downloads": 28028,
-      "start": "2026-08-16",
-      "end": "2026-12-24",
-      "createdAt": "2026-08-16T05:16:46.160Z",
-      "sources": {
-        "npm": 23839,
-        "npmmirror": 4189
-      },
-      "segments": [
-        {
-          "start": "2026-08-16",
-          "end": "2026-12-24",
-          "downloads": 28028,
-          "sources": {
-            "npm": 23839,
-            "npmmirror": 4189
+            "npm": 22263,
+            "npmmirror": 2317
           }
         }
       ]
     },
     "dsh-slack": {
       "package": "dsh-slack",
-      "downloads": 18762,
+      "downloads": 18827,
       "start": "2026-08-13",
-      "end": "2026-12-24",
+      "end": "2026-12-25",
       "createdAt": "2026-08-13T22:50:23.644Z",
       "sources": {
-        "npm": 17306,
-        "npmmirror": 1456
+        "npm": 17364,
+        "npmmirror": 1463
       },
       "segments": [
         {
           "start": "2026-08-13",
-          "end": "2026-12-24",
-          "downloads": 18762,
+          "end": "2026-12-25",
+          "downloads": 18827,
           "sources": {
-            "npm": 17306,
-            "npmmirror": 1456
+            "npm": 17364,
+            "npmmirror": 1463
           }
         }
       ]
     },
-    "dsh-suite": {
-      "package": "@stardustlc/dsh-suite",
-      "downloads": 36106,
-      "start": "2026-08-31",
-      "end": "2026-12-24",
-      "createdAt": "2026-08-31T12:33:10.796Z",
+    "dsh-review": {
+      "package": "@stardustlc/dsh-review",
+      "downloads": 10776,
+      "start": "2026-10-17",
+      "end": "2026-12-25",
+      "createdAt": "2026-10-17T13:54:38.664Z",
       "sources": {
-        "npm": 32319,
-        "npmmirror": 3787
+        "npm": 9856,
+        "npmmirror": 920
       },
       "segments": [
         {
-          "start": "2026-08-31",
-          "end": "2026-12-24",
-          "downloads": 36106,
+          "start": "2026-10-17",
+          "end": "2026-12-25",
+          "downloads": 10776,
           "sources": {
-            "npm": 32319,
-            "npmmirror": 3787
+            "npm": 9856,
+            "npmmirror": 920
           }
         }
       ]
     },
     "dsh-voice": {
       "package": "dsh-voice",
-      "downloads": 42463,
+      "downloads": 42689,
       "start": "2026-08-14",
-      "end": "2026-12-24",
+      "end": "2026-12-25",
       "createdAt": "2026-08-14T20:17:13.460Z",
       "sources": {
-        "npm": 35051,
-        "npmmirror": 7412
+        "npm": 35228,
+        "npmmirror": 7461
       },
       "segments": [
         {
           "start": "2026-08-14",
-          "end": "2026-12-24",
-          "downloads": 42463,
+          "end": "2026-12-25",
+          "downloads": 42689,
           "sources": {
-            "npm": 35051,
-            "npmmirror": 7412
+            "npm": 35228,
+            "npmmirror": 7461
+          }
+        }
+      ]
+    },
+    "dsh-sql": {
+      "package": "dsh-sql",
+      "downloads": 28136,
+      "start": "2026-08-16",
+      "end": "2026-12-25",
+      "createdAt": "2026-08-16T05:16:46.160Z",
+      "sources": {
+        "npm": 23931,
+        "npmmirror": 4205
+      },
+      "segments": [
+        {
+          "start": "2026-08-16",
+          "end": "2026-12-25",
+          "downloads": 28136,
+          "sources": {
+            "npm": 23931,
+            "npmmirror": 4205
+          }
+        }
+      ]
+    },
+    "dsh-suite": {
+      "package": "@stardustlc/dsh-suite",
+      "downloads": 36223,
+      "start": "2026-08-31",
+      "end": "2026-12-25",
+      "createdAt": "2026-08-31T12:33:10.796Z",
+      "sources": {
+        "npm": 32428,
+        "npmmirror": 3795
+      },
+      "segments": [
+        {
+          "start": "2026-08-31",
+          "end": "2026-12-25",
+          "downloads": 36223,
+          "sources": {
+            "npm": 32428,
+            "npmmirror": 3795
           }
         }
       ]
     }
   },
   "totalsRetained": [],
-  "refreshedAt": "2026-12-25T11:40:35.120Z"
+  "refreshedAt": "2026-12-26T11:09:10.859Z"
 }
