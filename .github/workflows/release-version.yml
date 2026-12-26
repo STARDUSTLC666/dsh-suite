@@ -1,0 +1,41 @@
+name: Release @stardustlc/dsh-updates 0.2.13
+on:
+  push:
+    branches: ['release/updates-v0.2.13']
+permissions: {}
+concurrency: release-dsh-updates-0.2.13
+env:
+  EXPECTED: '833ec71408bcdbd484c53a63eed836b90f92d94e'
+  RELEASE_VERSION: '0.2.13'
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+jobs:
+  dispatch:
+    if: github.event.created && github.repository == 'STARDUSTLC666/dsh-suite' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Dispatch existing trusted workflow on the tested commit and wait for success
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          test "$(gh api "repos/$repo/git/ref/heads/master" --jq .object.sha)" = "$EXPECTED"
+          test "$(gh api "repos/$repo/commits/$GITHUB_SHA" --jq '.parents[0].sha')" = "$EXPECTED"
+          runs() { gh api "repos/$repo/actions/workflows/publish-updates.yml/runs?event=workflow_dispatch&head_sha=$EXPECTED&branch=master"; }
+          last=$(runs | jq '.workflow_runs[0].id // 0')
+          gh workflow run publish-updates.yml --repo "$repo" --ref master -f version="$RELEASE_VERSION" -f publish=true
+          for i in {1..100}; do
+            run=$(runs | jq -r --argjson last "$last" '.workflow_runs[] | select(.id > $last) | [.id, .status, .conclusion] | @tsv' | tail -1)
+            if [[ -n "$run" ]]; then
+              read -r id status result <<< "$run"
+              echo "Publish npm run $id $status $result"
+              if [[ "$status" == completed ]]; then test "$result" = success; exit 0; fi
+            fi
+            sleep 10
+          done
+          exit 1
