@@ -154,7 +154,9 @@ function upgradeCoordinator(root, profile, record) {
 export function registerUpdates(ctx, participant) {
   if (!Object.hasOwn(PACKAGES, participant?.name) || typeof ctx?.inject !== 'function') return
   ctx.inject(['profileContext', 'connection', 'pluginManager', 'agents', 'loader'], host => {
-    const root = host.root ?? host, profile = get(host, 'profileContext')
+    // Cordis 4.2 exposes Context.root as a symbol. Reading an absent string key requests a service.
+    const root = host[Symbol.for('cordis.root')] ?? ('root' in host ? host.root : null) ?? host
+    const profile = get(host, 'profileContext')
     if (!profile?.dir || get(root, 'profileContext') !== profile || typeof root.plugin !== 'function') return
     const manager = get(host, 'pluginManager'), connection = get(host, 'connection')
     if (typeof connection?.fetch?.register !== 'function' || ['listBundles', 'installBundle', 'removeBundle', 'cancelInstall'].some(name => typeof manager?.[name] !== 'function')) return

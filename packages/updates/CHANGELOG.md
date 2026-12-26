@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.13 (2026-12-26)
+
+- Use the Cordis 4.2 root symbol in the host and browser so update registration no longer requests an undeclared service on DSH 0.3. Keep support for the Cordis 4.1 root property.
+
 ## 0.2.12 (2026-12-12)
 
 - Cancel background requests per plugin, including stale automatic refreshes. Keep other plugins and manual checks running.

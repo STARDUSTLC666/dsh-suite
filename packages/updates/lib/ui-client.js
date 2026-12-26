@@ -93,7 +93,9 @@ function __stardustUpdatesWrap(definition, participant) {
 }
 function __stardustUpdatesJoin(host, React, require, participant) {
   const uiRevision = 12;
-  const key = Symbol.for('stardustlc.plugin-updates.client.v1'), pools = globalThis[key] ||= new WeakMap(), root = host.root || host;
+  const key = Symbol.for('stardustlc.plugin-updates.client.v1'), pools = globalThis[key] ||= new WeakMap();
+  // Resolve the same application root as the host on Cordis 4.2 and 4.1.
+  const root = host[Symbol.for('cordis.root')] ?? ('root' in host ? host.root : null) ?? host;
   if (typeof root.plugin !== 'function') return;
   let record = pools.get(root);
   if (!record) {
