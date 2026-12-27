@@ -11,7 +11,7 @@ let host
 const disposers = []
 const importFile = (file) => import(pathToFileURL(file).href)
 async function execute(input) {
-  if (typeof host.tools.setExecutor !== 'function') return host.tools.execute(input)
+  if (typeof host.tools.setExecutor !== 'function' && typeof host.tools.setRoot !== 'function') return host.tools.execute(input)
   const batch = await host.tools.execute({ calls: [{ type: 'tool-call', id: input.callId, name: input.name, arguments: JSON.stringify(input.arguments) }], signal: input.signal })
   assert.equal(batch.results.length, 1, 'Native executor must settle the one admitted call')
   assert.equal(batch.results[0].callId, input.callId)
@@ -50,16 +50,29 @@ try {
   const { default: SystemPrompt } = await importFile(require.resolve('@deepseek-ai/dsh-system-prompt'))
   const { default: Skills } = await importFile(join(harnessRoot, 'packages/skill/skill/lib/index.js'))
   host = new Context()
+  if (SystemPrompt.inject?.includes?.('sessionProjections')) {
+    const projection = cliRequireForHarness.resolve('@deepseek-ai/dsh-session-projection')
+    const { SessionDataService } = await importFile(createRequire(projection).resolve('@deepseek-ai/dsh-session-data'))
+    const { SessionProjectionRegistry } = await importFile(projection)
+    await host.plugin(SessionDataService)
+    await host.plugin(SessionProjectionRegistry)
+  }
   await host.plugin(SystemPrompt)
   await host.plugin(toolsApi.default)
   // alpha.3 separates tool registration from executor selection and moves
   // program SDK rendering to the PTC executor package. Keep older hosts too.
   let sdkApi = toolsApi
-  if (typeof host.tools.setExecutor === 'function') {
+  const registryApi = typeof host.tools.setRoot === 'function'
+  if (registryApi) {
+    // 0.3 mounts a root registry from the base bundle, which owns both dependencies.
+    const base = createRequire(cliRequireForHarness.resolve('@deepseek-ai/dsh-base'))
+    await host.plugin(await importFile(base.resolve('@deepseek-ai/dsh-tool-registry-native')))
+    sdkApi = await importFile(base.resolve('@deepseek-ai/dsh-tool-registry-ptc'))
+  } else if (typeof host.tools.setExecutor === 'function') {
     const native = await importFile(cliRequireForHarness.resolve('@deepseek-ai/dsh-tool-executor-native'))
     await host.plugin(native)
   }
-  if (typeof toolsApi.renderToolsSdk !== 'function') {
+  if (typeof sdkApi.renderToolsSdk !== 'function') {
     sdkApi = await importFile(cliRequireForHarness.resolve('@deepseek-ai/dsh-tool-executor-ptc'))
   }
   await host.plugin(Skills)
@@ -180,9 +193,13 @@ try {
       // it does not have separate required/optional service lists.
       const requiredServices = Array.isArray(module.inject) ? module.inject : Object.keys(module.inject ?? {})
       const injectionErrors = []
+      // Cordis resolves services on property access, not when cloning an ordinary
+      // context with object spread (e.g. the email approval adapter).
+      const services = ['tools', 'skills', 'settings', 'subprocess', 'appReady']
+      for (const name of services) Object.defineProperty(context, name, { enumerable: false })
       const checkedContext = new Proxy(context, {
         get(target, key, receiver) {
-          if (['tools', 'skills', 'settings', 'subprocess', 'appReady'].includes(key)) {
+          if (services.includes(key)) {
             usedServices.add(key)
             if (!requiredServices.includes(key)) {
               injectionErrors.push('Missing inject declaration for ' + key)
@@ -295,14 +312,17 @@ try {
       item.error = error.message
     }
   }
-  for (const [language, render] of [['typescript', sdkApi.renderToolsSdk], ['python', sdkApi.renderToolsSdkPy]]) {
+  // The 0.3 PTC registry only exports the TypeScript renderer. Keep checking both on older releases.
+  const renderers = [['typescript', sdkApi.renderToolsSdk]]
+  if (!registryApi || sdkApi.renderToolsSdkPy) renderers.push(['python', sdkApi.renderToolsSdkPy])
+  for (const [language, render] of renderers) {
     const sdk = render(schemas)
     assert.ok(typeof sdk === 'string' && sdk.length > 0, language + ' PTC SDK did not render')
     for (const schema of schemas) assert.ok(sdk.includes(schema.name), language + ' PTC SDK missing ' + schema.name)
   }
-  report.tools = host.tools.schemas().length
+  report.tools = registryApi ? host.tools.getAll().length : host.tools.schemas().length
   report.skills = (await host.skills.list()).length
-  report.ptcLanguages = ['typescript', 'python']
+  report.ptcLanguages = renderers.map(([language]) => language)
   report.ok = report.plugins.every((plugin) => plugin.ok)
 } catch (error) {
   report.error = error.message

@@ -88,11 +88,14 @@ writeFileSync(join(probeDir, 'package.json'), JSON.stringify({
 writeFileSync(join(probeDir, 'index.mjs'), `
 import { writeFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
+import { createRequire } from 'node:module'
 export const inject = ['tools', 'skills', 'appReady', 'agents', 'agentPresets', 'systemPrompt']
 export function apply(ctx, config) {
   ctx.effect(() => ctx.appReady.onReady(() => {
     void (async () => {
-      const rootTools = ctx.tools.definitions().map(tool => tool.name).sort()
+      // DSH 0.3 separates the tools registered for an agent from the model's PTC entry.
+      const registryApi = typeof ctx.tools.setRoot === 'function'
+      const rootTools = (registryApi ? ctx.tools.getAll() : ctx.tools.definitions()).map(tool => tool.name).sort()
       const sessionTools = []
       const skills = (await ctx.skills.list()).map(skill => skill.name).sort()
       const preset = (await ctx.agentPresets.list()).some(preset => preset.id === 'ptc-minimal' && !preset.broken)
@@ -108,15 +111,23 @@ export function apply(ctx, config) {
             id: 'smoke-ppt', role: 'user', content: [{ type: 'text', text: skill.content }],
             source: { kind: 'skill-invocation', name: 'dsh-ppt', form: 'instructions' },
           }, { surfaceOp: 'append' })
-          sessionTools.push(...ctx.tools.schemas(handle.agent).map(tool => tool.name).filter(name => name.startsWith('ppt_')).sort())
         }
-        const assembly = await ctx.systemPrompt.assemble({ scope: handle.agent })
+        // The 0.3 PTC root lists only run_code. Its included registry still exposes scoped bindings.
+        const registered = registryApi ? ctx.tools.registrations.getAll(handle.agent) : ctx.tools.schemas(handle.agent)
+        sessionTools.push(...registered.map(tool => tool.name).filter(name => name.startsWith('ppt_')).sort())
+        const prompt = { scope: handle.agent }
+        if (registryApi) {
+          const base = createRequire(createRequire(config.cli).resolve('@deepseek-ai/dsh-base'))
+          const { ToolStep } = base('@deepseek-ai/dsh-tools/pipeline')
+          prompt.toolStep = ToolStep.capture(ctx.tools, handle.agent)
+        }
+        const assembly = await ctx.systemPrompt.assemble(prompt)
         presetRuntime = {
           mounted: true,
           modelTools: assembly.tools.map(tool => tool.name).sort(),
-          registeredTools: ctx.tools.schemas(handle.agent).map(tool => tool.name).sort(),
+          registeredTools: registered.map(tool => tool.name).sort(),
           sdkPresent: assembly.sections.some(section => section.text.includes('declare const tools:') || section.text.includes('class tools:')),
-          sdkMissingTools: ctx.tools.schemas(handle.agent).filter(tool => tool.name !== 'run_code'
+          sdkMissingTools: registered.filter(tool => tool.name !== 'run_code'
             && !assembly.sections.some(section => section.text.includes(tool.name))).map(tool => tool.name),
         }
       } finally {
@@ -221,7 +232,7 @@ if (!artifactReport) {
   writeFileSync(join(home, 'install.json'), JSON.stringify(installation, null, 2) + '\n')
 }
 writeFileSync(join(profile, 'cordis.patch.yml'), dump([
-  { insert: [{ id: 'suite-smoke-probe', name: 'dsh-suite-smoke-probe', config: { report: probeResult } }] },
+  { insert: [{ id: 'suite-smoke-probe', name: 'dsh-suite-smoke-probe', config: { report: probeResult, cli: realpathSync(cli) } }] },
 ]))
 
 const child = spawn(process.execPath, [cli, 'web', '--no-open', '--host', '127.0.0.1', '--port', '0'], {
@@ -257,7 +268,9 @@ try {
   assert.equal(registry.preset, true, 'Minimal PTC preset was not registered')
   assert.equal(registry.presetRuntime.mounted, true, 'Minimal PTC preset did not mount in a real agent')
   assert.deepEqual(registry.presetRuntime.modelTools, ['run_code'], 'Minimal PTC must expose the program tool to the model')
-  assert.deepEqual(registry.tools.filter(name => !registry.presetRuntime.registeredTools.includes(name)), [], 'The preset lost installed plugin tools')
+  // DSH 0.3 lists Team actions globally but only enables them in a Team session.
+  const teamActions = new Set(['team_task_create', 'team_task_list', 'team_task_get', 'team_task_update'])
+  assert.deepEqual(registry.tools.filter(name => !teamActions.has(name) && !registry.presetRuntime.registeredTools.includes(name)), [], 'The preset lost installed plugin tools')
   assert.ok(registry.presetRuntime.registeredTools.includes('bash'), 'Minimal PTC is missing its shell tool')
   if (hasSchedulingModule) {
     for (const name of ['schedule_create', 'schedule_list', 'schedule_view', 'schedule_edit']) {
@@ -282,6 +295,7 @@ try {
     const expectedTools = contract.plugins.flatMap(plugin => plugin.tools)
     const expectedSkills = contract.plugins.flatMap(plugin => plugin.skills)
     assert.deepEqual(expectedTools.filter(name => !registry.tools.includes(name)), [], 'Suite tools missing from the real host')
+    assert.deepEqual(expectedTools.filter(name => !registry.presetRuntime.registeredTools.includes(name)), [], 'Suite tools missing from the PTC preset')
     assert.deepEqual(expectedSkills.filter(name => !registry.skills.includes(name)), [], 'Suite skills missing from the real host')
   }
   const login = await fetch(readyUrl, { redirect: 'manual', signal: AbortSignal.timeout(15_000) })

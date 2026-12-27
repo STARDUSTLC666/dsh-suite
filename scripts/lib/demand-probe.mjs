@@ -24,7 +24,8 @@ export function apply(ctx, config) {
 
 async function exercise(ctx, config, report) {
   const { LlmAdapter, createUserMessage } = await import(pathToFileURL(createRequire(config.cli).resolve('@deepseek-ai/dsh-llm')).href)
-  const inventory = ctx.tools.definitions().map(tool => tool.name).sort()
+  const registryApi = typeof ctx.tools.setRoot === 'function'
+  const inventory = (registryApi ? ctx.tools.getAll() : ctx.tools.definitions()).map(tool => tool.name).sort()
   const skills = (await ctx.skills.list()).map(skill => skill.name).sort()
   const rootTools = inventory.filter(name => name !== 'suite_use')
   const pptNames = names => names.filter(name => name.startsWith('ppt_')).sort()
@@ -152,8 +153,10 @@ async function exercise(ctx, config, report) {
     assert.ok(nested.some(row => row.name === 'ffmpeg_probe' && !row.failed && /160x96/.test(row.text)))
     assert.ok(nested.some(row => row.name === 'suite_use' && !row.failed))
     assert.ok(nested.every(row => !row.failed))
-    assert.ok(ctx.tools.schemas(ptc).some(tool => tool.name === 'ffmpeg_probe'))
-    assert.ok(!ctx.tools.schemas(ptc).some(tool => tool.name === 'email_list'))
+    // DSH 0.3 exposes only run_code at the PTC root. Inspect its scoped bindings.
+    const bindings = registryApi ? ctx.tools.registrations.getAll(ptc) : ctx.tools.schemas(ptc)
+    assert.ok(bindings.some(tool => tool.name === 'ffmpeg_probe'))
+    assert.ok(!bindings.some(tool => tool.name === 'email_list'))
     Object.assign(report.summary, { mailAndCalendar: mail.names.length, media: plus.names.length, ptc: true, probe: true })
   } finally {
     for (const handle of handles) await handle.dispose()

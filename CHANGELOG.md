@@ -1,5 +1,12 @@
 # 更新记录
 
+## 0.16.8 (2026-12-27)
+
+- 18 个组件全部使用兼容 Cordis 4.1 和 4.2 的更新组件，修复 DSH 0.3.0-rc.3 启动时访问未注入 root 的问题。包括邮件 1.4.2、演示文稿 1.3.5 和 HyperFrames 0.15.3。
+- Pin all 18 components to builds with the Cordis root fix for host and browser startup.
+- 修复 DSH 0.3 的 PTC 会话首次加载时提前出现未选择工具组的问题。
+- Keep unselected tool groups out of the initial DSH 0.3 PTC session.
+
 ## 0.16.7 (2026-12-13)
 
 - 更新 Cite 引文库至 0.15.0。文本和 BibTeX 默认按勾选范围导出，完整备份单独列出。窄屏打开列表，导入可核对重复数。其余 17 个插件版本保持不变。

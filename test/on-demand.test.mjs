@@ -158,3 +158,32 @@ test('discovery only requests groups and respects cancellation and the chat boun
   h.end(agent)
   assert.ok(!agent.denied('email_list'))
 })
+
+test('DSH 0.3 PTC routes through the scoped registration and respects unavailable or shadowed discovery', async () => {
+  const h = host(), { tools } = h.ctx
+  const get = tools.get
+  tools.getAll = tools.definitions
+  delete tools.definitions
+  tools.setRoot = () => assert.fail('routing must preserve the host root')
+  tools.registrations = { get }
+  tools.get = (name, agent) => agent ? (name === 'run_code' ? { name } : undefined) : get(name)
+  await installRouting(h.ctx)
+  const ptc = h.create('ptc', ['email_send'])
+  h.claim(ptc, 'hello')
+  assert.ok(ptc.denied('email_list') && ptc.denied('calendar_list'))
+  h.claim(ptc, '邮件')
+  assert.ok(!ptc.denied('email_list') && ptc.denied('email_send') && ptc.denied('calendar_list'))
+  const blocked = h.create('blocked', ['suite_use'])
+  h.claim(blocked, 'hello')
+  assert.ok(!blocked.denied('calendar_list'))
+  tools.registrations.get = () => ({ name: 'suite_use' })
+  const shadowed = h.create('shadowed')
+  h.claim(shadowed, 'hello')
+  assert.ok(!shadowed.denied('calendar_list'))
+  delete tools.registrations
+  const unknown = h.create('unknown')
+  h.claim(unknown, 'hello')
+  assert.ok(!unknown.denied('calendar_list'))
+  h.close()
+  assert.ok(!ptc.denied('calendar_list') && ptc.denied('email_send'))
+})

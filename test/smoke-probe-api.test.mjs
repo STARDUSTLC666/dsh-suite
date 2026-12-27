@@ -8,7 +8,7 @@ const match = /writeFileSync\(join\(probeDir, 'index\.mjs'\), `([\s\S]*?)\n`\)/.
 assert.ok(match, 'Smoke entry must emit its real probe module')
 const source = match[1].replace(/^import .*\n/gm, '').replace(/^export /gm, '')
 
-async function runProbe(reply, withPpt = false) {
+async function runProbe(reply, withPpt = false, registryApi = false) {
   const scoped = []
   const session = { append(type, data, opts) {
     assert.equal(type, 'user/message')
@@ -50,6 +50,23 @@ async function runProbe(reply, withPpt = false) {
       systemPrompt: { assemble: async () => ({ tools: [{ name: 'run_code' }], sections: [] }) },
     },
   }
+  if (registryApi) {
+    const { tools } = context.ctx
+    const { schemas, execute } = tools
+    context.ctx.tools = {
+      execute, setRoot() {},
+      getAll: agent => agent ? [{ name: 'run_code' }] : schemas(),
+      registrations: { getAll: schemas },
+    }
+    context.createRequire = path => path === 'base' ? name => {
+      assert.equal(name, '@deepseek-ai/dsh-tools/pipeline')
+      return { ToolStep: { capture: (registry, agent) => ({ agent, declarations: registry.getAll(agent) }) } }
+    } : { resolve: () => 'base' }
+    context.ctx.systemPrompt.assemble = async ({ scope, toolStep }) => {
+      assert.equal(scope, toolStep.agent)
+      return { tools: toolStep.declarations, sections: [{ text: 'declare const tools: ' + names.concat(scoped).join(' ') }] }
+    }
+  }
   runInNewContext(source + '\napply(ctx, {report:"probe.json"})', context)
   await finished
   return { report, requests }
@@ -78,4 +95,16 @@ test('generated smoke probe counts session-scoped PPT tools apart from startup r
   assert.ok(!report.rootTools.includes('ppt_themes'))
   assert.ok(report.tools.includes('ppt_themes'))
   assert.ok(report.presetRuntime.registeredTools.includes('ppt_themes'))
+})
+
+
+test('DSH 0.3 captures the PTC model step separately from its session bindings', async () => {
+  const { report } = await runProbe(call => ({ results: [{ callId: call.id, result: { isError: false, value: { ok: true } } }] }), true, true)
+  assert.equal(report.error, undefined)
+  assert.deepEqual(report.rootTools, ['hyperframes_health', 'remotion_health'])
+  assert.deepEqual(report.sessionTools, ['ppt_themes'])
+  assert.deepEqual(report.presetRuntime.modelTools, ['run_code'])
+  assert.deepEqual(report.presetRuntime.registeredTools, ['hyperframes_health', 'ppt_themes', 'remotion_health'])
+  assert.equal(report.presetRuntime.sdkPresent, true)
+  assert.deepEqual(report.presetRuntime.sdkMissingTools, [])
 })
