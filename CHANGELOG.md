@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.17.1 (2026-12-29)
+
+- 固定使用 dsh-hyperframes 0.15.5 与 dsh-remotion 0.15.0。两个视频工作台共用工程修订检查、下载校验和任务取消逻辑，安装与渲染环境仍然独立。
+- Pin dsh-hyperframes 0.15.5 and dsh-remotion 0.15.0. Both video workbenches now share revision checks, download verification and cancellation behavior while keeping independent runtimes.
+
 ## 0.17.0 (2026-12-29)
 
 - 18 个组件均使用 dsh-updates 0.2.14。支持按包名筛选的宿主只在受管插件中检查更新，安装和恢复时只查询目标包。旧宿主仍可在返回全部列表后进行本地筛选。见 [#3](https://github.com/STARDUSTLC666/dsh-suite/issues/3)。
