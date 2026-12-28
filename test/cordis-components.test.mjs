@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url'
 import vm from 'node:vm'
 
 const require = createRequire(import.meta.url)
+const { gte } = createRequire(require.resolve('../packages/updates/package.json'))('semver')
 const components = require('../package.json').dependencies
 const react = { createContext: () => ({}), memo: f => f, forwardRef: f => f, createElement: () => ({}), Component: class {} }
 
@@ -35,6 +36,9 @@ for (const version of ['4.1', '4.2']) {
         get: root.get, effect: setup => effects.push(setup()),
       })
       // Resolve the installed dependency at the component, not the workspace source.
+      const updates = local('@stardustlc/dsh-updates/package.json')
+      assert.equal(updates.version, pkg.dependencies[updates.name], name)
+      assert.ok(gte(updates.version, '0.2.14'), name + ' needs filtered bundle scans')
       const { registerUpdates } = await import(pathToFileURL(local.resolve('@stardustlc/dsh-updates')))
       registerUpdates({ inject: (_, attach) => attach(scope) }, { name })
 

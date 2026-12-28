@@ -122,13 +122,19 @@ export function apply(ctx, config) {
           prompt.toolStep = ToolStep.capture(ctx.tools, handle.agent)
         }
         const assembly = await ctx.systemPrompt.assemble(prompt)
+        const sections = assembly.sections.map(section => section.text)
+        const sharedSdk = sections.some(text => text.includes('declare const tools:') || text.includes('class tools:'))
+        // DSH 0.4 emits separate TypeScript signatures instead of a single tools map.
+        // A mention in the instructions alone does not prove a binding was rendered.
+        const signature = name => sections.some(text => text.includes('tools.' + name + ': (args: ')
+          || text.includes('tools[' + JSON.stringify(name) + ']: (args: '))
+        const bindings = registered.filter(tool => tool.name !== 'run_code').map(tool => tool.name)
         presetRuntime = {
           mounted: true,
           modelTools: assembly.tools.map(tool => tool.name).sort(),
           registeredTools: registered.map(tool => tool.name).sort(),
-          sdkPresent: assembly.sections.some(section => section.text.includes('declare const tools:') || section.text.includes('class tools:')),
-          sdkMissingTools: registered.filter(tool => tool.name !== 'run_code'
-            && !assembly.sections.some(section => section.text.includes(tool.name))).map(tool => tool.name),
+          sdkPresent: sharedSdk || bindings.some(signature),
+          sdkMissingTools: bindings.filter(name => sharedSdk ? !sections.some(text => text.includes(name)) : !signature(name)),
         }
       } finally {
         await handle.dispose()

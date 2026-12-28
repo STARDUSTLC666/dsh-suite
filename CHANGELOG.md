@@ -1,5 +1,14 @@
 # 更新记录
 
+## 0.17.0 (2026-12-29)
+
+- 18 个组件均使用 dsh-updates 0.2.14。支持按包名筛选的宿主只在受管插件中检查更新，安装和恢复时只查询目标包。旧宿主仍可在返回全部列表后进行本地筛选。见 [#3](https://github.com/STARDUSTLC666/dsh-suite/issues/3)。
+- 修复 DSH 0.4.0-rc.1 挂载极简 PTC 预设时引用已移除模块的问题，套件和单装预设保持一致。
+- 邮件 1.5.0 可设置 1–300 份本地草稿，默认 50。SQL 0.10.1 新增可选 Oracle Thin 支持和俄语界面。Oracle 用户需另装驱动。
+- All 18 components now use dsh-updates 0.2.14. On compatible hosts, periodic checks request only managed bundles and install checks request one bundle. Older hosts retain local filtering.
+- Use the same compatible Minimal PTC preset in the suite and standalone plugin on DSH 0.4.0-rc.1.
+- Email 1.5.0 adds a configurable draft limit (1–300, default 50). SQL 0.10.1 adds optional Oracle Thin support and a Russian interface. Oracle users install the driver separately.
+
 ## 0.16.8 (2026-12-27)
 
 - 18 个组件全部使用兼容 Cordis 4.1 和 4.2 的更新组件，修复 DSH 0.3.0-rc.3 启动时访问未注入 root 的问题。包括邮件 1.4.2、演示文稿 1.3.5 和 HyperFrames 0.15.3。

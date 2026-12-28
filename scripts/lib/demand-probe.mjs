@@ -38,11 +38,17 @@ async function exercise(ctx, config, report) {
     report.summary.sessionTools = sessionTools.length
     if (config.baseline) {
       const baseline = JSON.parse(readFileSync(config.baseline, 'utf8')).registry
-      assert.deepEqual(report.inventory.tools, baseline.tools)
+      // A current smoke baseline also includes suite_use. Full mode explicitly
+      // disables that row, while on-demand mode must match the complete list.
+      if (baseline.tools.includes('suite_use') && !config.full) {
+        assert.deepEqual(inventory.concat(sessionTools).sort(), baseline.tools)
+      } else {
+        assert.deepEqual(report.inventory.tools, baseline.tools.filter(name => name !== 'suite_use'))
+      }
       assert.deepEqual(skills, baseline.skills)
     }
   }
-  assert.equal(inventory.includes('suite_use'), !config.full)
+  assert.equal(inventory.filter(name => name === 'suite_use').length, config.full ? 0 : 1)
   const responses = []
   class Fixture extends LlmAdapter {
     async *stream(options) {

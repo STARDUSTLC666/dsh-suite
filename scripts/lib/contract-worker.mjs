@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import yaml from 'js-yaml'
 
@@ -63,9 +63,17 @@ try {
   // program SDK rendering to the PTC executor package. Keep older hosts too.
   let sdkApi = toolsApi
   const registryApi = typeof host.tools.setRoot === 'function'
+  let presetRegistry
   if (registryApi) {
     // 0.3 mounts a root registry from the base bundle, which owns both dependencies.
     const base = createRequire(cliRequireForHarness.resolve('@deepseek-ai/dsh-base'))
+    // 0.4 removed the workflow packages. Reflect the host's preset registration
+    // API so the plugin follows the same declarative path as the real CLI.
+    if (typeof host.tools.getRegistration === 'function') {
+      const registry = await importFile(base.resolve('@deepseek-ai/dsh-agent-preset-registry'))
+      assert.equal(typeof registry.default.prototype.register, 'function')
+      presetRegistry = registry.default.prototype
+    }
     await host.plugin(await importFile(base.resolve('@deepseek-ai/dsh-tool-registry-native')))
     sdkApi = await importFile(base.resolve('@deepseek-ai/dsh-tool-registry-ptc'))
   } else if (typeof host.tools.setExecutor === 'function') {
@@ -129,7 +137,10 @@ try {
         settings, subprocess, appReady,
         // 与真实宿主 0.1.6 对齐：ptcRuntime 存在时插件会物化 modern 预设（否则引用已下线的 workflow-worker-thread）。
         ptcRuntime: hasModernPtcRuntime ? {} : undefined,
+        agentPresets: presetRegistry,
         tools: {
+          setRoot: registryApi ? host.tools.setRoot.bind(host.tools) : undefined,
+          getRegistration: host.tools.getRegistration?.bind(host.tools),
           setExecutor: typeof host.tools.setExecutor === 'function' ? host.tools.setExecutor.bind(host.tools) : undefined,
           register(...args) {
             try {
@@ -217,9 +228,6 @@ try {
       if (Array.isArray(module.SKILL_NAMES)) assert.equal(item.skills.length, module.SKILL_NAMES.length, 'Not all bundled skills registered')
       if (plugin.name === 'dsh-minimal-ptc') {
         const preset = join(process.env.DSH_HOME, '.agent-presets/ptc-minimal')
-        for (const filename of ['preset.yml', 'agent.cordis.yml', 'gitbash-executor.mjs']) assert.ok(existsSync(join(preset, filename)), 'Preset materialization missing: ' + filename)
-        const cliRequire = createRequire(join(harnessRoot, 'apps/cli/package.json'))
-        const composition = readFileSync(join(preset, 'agent.cordis.yml'), 'utf8')
         // Resolve only active rows, just as the real loader does. An optional
         // current-host tool must not be imported by the legacy-host verifier.
         const jsSchema = yaml.DEFAULT_SCHEMA.extend([new yaml.Type('tag:yaml.org,2002:js', { kind: 'scalar', construct: value => ({ __jsExpr: value }) })])
@@ -230,9 +238,27 @@ try {
           if (disabled) return []
           return [typeof row.name === 'string' && row.name.startsWith('@deepseek-ai/') ? row.name : [], ...(row.group ? activeReferences(row.config) : [])].flat()
         })
-        const references = activeReferences(yaml.load(composition, { schema: jsSchema }))
-        for (const specifier of new Set(references)) cliRequire.resolve(specifier)
+        const loadRows = file => yaml.load(readFileSync(file, 'utf8'), { schema: jsSchema })
+        let references
+        if (presetRegistry) {
+          const bundle = suiteManifestFile ?? join(plugin.directory, 'package.json')
+          const patch = './ptc-minimal.patch.yml'
+          assert.ok(JSON.parse(readFileSync(bundle, 'utf8')).dsh.bundle.patch.includes(patch))
+          const rows = loadRows(join(dirname(bundle), patch)).flatMap(operation => operation.insert ?? [])
+          const presets = rows.filter(row => row.name === '@deepseek-ai/dsh-agent-preset' && row.config?.id === 'ptc-minimal')
+          assert.equal(presets.length, 1, 'Expected one declarative ptc-minimal preset')
+          const [row] = presets
+          const presetPlugin = await importFile(cliRequireForHarness.resolve(row.name))
+          const { plugins } = presetPlugin.default.Config(row.config)
+          assert.ok(plugins.length > 0, 'Empty declarative ptc-minimal preset')
+          references = [row.name, ...activeReferences(plugins)]
+          assert.ok(references.includes('@deepseek-ai/dsh-tool-registry-ptc'), 'Missing PTC tool registry')
+        } else {
+          for (const filename of ['preset.yml', 'agent.cordis.yml', 'gitbash-executor.mjs']) assert.ok(existsSync(join(preset, filename)), 'Preset materialization missing: ' + filename)
+          references = activeReferences(loadRows(join(preset, 'agent.cordis.yml')))
+        }
         item.presetModules = [...new Set(references)]
+        for (const specifier of item.presetModules) cliRequireForHarness.resolve(specifier)
       } else {
         assert.ok(definitions.length > 0, 'Plugin registered no tools')
         const fixtures = definitions.filter((definition) => definition.name.endsWith('_health') || definition.name === 'ppt_themes')

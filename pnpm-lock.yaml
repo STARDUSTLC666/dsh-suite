@@ -9,59 +9,59 @@ importers:
   .:
     dependencies:
       '@stardustlc/dsh-docker':
-        specifier: 0.5.27
-        version: 0.5.27
+        specifier: 0.5.28
+        version: 0.5.28
       '@stardustlc/dsh-dream':
-        specifier: 0.20.3
-        version: 0.20.3
+        specifier: 0.20.4
+        version: 0.20.4
       dsh-calendar:
-        specifier: 0.22.1
-        version: 0.22.1
+        specifier: 0.22.2
+        version: 0.22.2
       dsh-cite:
-        specifier: 0.15.1
-        version: 0.15.1
+        specifier: 0.15.2
+        version: 0.15.2
       dsh-code-security:
-        specifier: 0.10.7
-        version: 0.10.7
+        specifier: 0.10.8
+        version: 0.10.8
       dsh-codex-port:
-        specifier: 0.4.27
-        version: 0.4.27
+        specifier: 0.4.28
+        version: 0.4.28
       dsh-dingtalk:
-        specifier: 0.4.12
-        version: 0.4.12
+        specifier: 0.4.13
+        version: 0.4.13
       dsh-email:
-        specifier: 1.4.2
-        version: 1.4.2
+        specifier: 1.5.0
+        version: 1.5.0
       dsh-ffmpeg:
-        specifier: 0.7.25
-        version: 0.7.25
+        specifier: 0.7.26
+        version: 0.7.26
       dsh-flakefinder:
-        specifier: 0.5.5
-        version: 0.5.5
+        specifier: 0.5.6
+        version: 0.5.6
       dsh-hyperframes:
-        specifier: 0.15.3
-        version: 0.15.3
+        specifier: 0.15.4
+        version: 0.15.4
       dsh-minimal-ptc:
-        specifier: 0.6.27
-        version: 0.6.27
+        specifier: 0.6.29
+        version: 0.6.29
       dsh-ppt:
-        specifier: 1.3.5
-        version: 1.3.5
+        specifier: 1.3.6
+        version: 1.3.6
       dsh-remotion:
-        specifier: 0.14.1
-        version: 0.14.1
+        specifier: 0.14.2
+        version: 0.14.2
       dsh-rss:
-        specifier: 0.15.1
-        version: 0.15.1
+        specifier: 0.15.2
+        version: 0.15.2
       dsh-slack:
-        specifier: 0.7.2
-        version: 0.7.2
+        specifier: 0.7.3
+        version: 0.7.3
       dsh-sql:
-        specifier: 0.9.7
-        version: 0.9.7(@types/node@26.5.1)
+        specifier: 0.10.1
+        version: 0.10.1(@types/node@26.5.1)
       dsh-voice:
-        specifier: 0.12.1
-        version: 0.12.1
+        specifier: 0.12.2
+        version: 0.12.2
     devDependencies:
       js-yaml:
         specifier: ^4.1.0
@@ -191,16 +191,16 @@ packages:
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
-  '@stardustlc/dsh-docker@0.5.27':
-    resolution: {integrity: sha512-3vV06qTRps6u+DrV9Fl1iVxeoXooREXwL7r7QrOnHpnybE9x5Vvh+9jObU8UGod7teDnGvjO5kZ6PhneWcLDHw==}
+  '@stardustlc/dsh-docker@0.5.28':
+    resolution: {integrity: sha512-kmO7vsx7QVFKLYKeQp7QS2qaWG1pA4U3GUrxi7bkNX/JyJsLgb2r3g7qgG0N0oi/8QCDNWPXRbi98YnrYyFWNQ==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  '@stardustlc/dsh-dream@0.20.3':
-    resolution: {integrity: sha512-7tnK/H3j1GjEqZorlzko5cPeyciq8YcraWJ+gNY7hblSGlDvuYjsYFUzsVl1t+ZATTWSRjTuo4kRUvQtdnqU0Q==}
+  '@stardustlc/dsh-dream@0.20.4':
+    resolution: {integrity: sha512-I/3RiTlEY3dBahrmZA1508NTWguJsxNdAeIEM7uwgx49CrsiC7MLXH5fNkgC8GFmvf5nCOVuV8qaKUZ5XwWlQA==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  '@stardustlc/dsh-updates@0.2.13':
-    resolution: {integrity: sha512-PSbyiIyyEaiEcpU4N85/rCAqMSJnzOsm9x/GJAVipPBgRl4Gffz5KJ10jDIJu540UbxS1C95joPOalDCYwLpmg==}
+  '@stardustlc/dsh-updates@0.2.14':
+    resolution: {integrity: sha512-t89EGir1EliP3LbILxq4usTBrJrgPn8XyDxIfaYA5MZpTrji+lt9OcphJxonbDT/gpxhScpGBuNvwZE1w04Qwg==}
     engines: {node: ^22.19.0 || >=24.0.0}
 
   '@types/node@26.5.1':
@@ -290,48 +290,48 @@ packages:
     resolution: {integrity: sha512-qI4JLRKnSzqFqr7hAlS5xQDusBCjKSEG4t4+7aNrIQMHBcsC2TGEhuyABJdYkgSewL57PNLYEiibY2iPKhKpaA==}
     engines: {node: '>=20.19.0'}
 
-  dsh-calendar@0.22.1:
-    resolution: {integrity: sha512-gz3Z9FHZmcQZKuzvdUBqCzZS2caXOP0ama7e+MCwX+SlyVhMcGMi80s8sQhs1oHV8nQrpk3OTwmMHoO6tsEGAw==}
+  dsh-calendar@0.22.2:
+    resolution: {integrity: sha512-b3p3QVyYJN0iZ7BSIwujI0LTEYo/puF+7FuTI4JsF81wIcB86iRwSV+a1zcJX/cFug5fADcjNRy+fCOinixlQA==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  dsh-cite@0.15.1:
-    resolution: {integrity: sha512-qkiibEXws6AmMvWI/EgBCXrRZWH0DmdC4VsS0bmTIkFE+zABRahp54sO4rXZIcWv4CK88kvWkkVH3ZMVGrXyCA==}
+  dsh-cite@0.15.2:
+    resolution: {integrity: sha512-zYPA5Uw7VGl33c3AJhEzl/bYBQq+y0kBumipYWdCIH6SePPyMbom0TQSLp5ELQ6ZDxtC7lJVsr/47epKOPhutg==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  dsh-code-security@0.10.7:
-    resolution: {integrity: sha512-wh+WvchWUjbd7hY05PK+d+NIWMcZgivn66qKjSHGtCBjFk0Vr1VQ2G427to6WNL/HlcLh5MdG7Qz0Dy/bZ1HmA==}
+  dsh-code-security@0.10.8:
+    resolution: {integrity: sha512-P/NDeKG5CrSpnnpzKkIQ5x9dnpRTwLVRJFdEIZP3C0wjxG8gPXHneMSpNE+92h+/GoNQTMH0GKjc+mU+vLuDEA==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  dsh-codex-port@0.4.27:
-    resolution: {integrity: sha512-X9Mbr80FGG0tu9pcFCe/SCP8WU3yCQQha5pBqfKvlZ8N8//NRyPn+7vcrNzl2/HJJ/4FVUE3cq75G9CtUwEf4A==}
+  dsh-codex-port@0.4.28:
+    resolution: {integrity: sha512-ujFDa2Sk9OtiRVYeJBbbrvdOBKoXTfMhiWmLY1nwhzHNZOO8+FfyWGC6sTiAJ5zUbgyOxeM1Kxb6AMPFSnOQ0g==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  dsh-dingtalk@0.4.12:
-    resolution: {integrity: sha512-H+5yPxvzl3HllkR27NBztgRhco/0wKukNOth6Dcgew/isfwNdrFjCEJp3eS2VrmCo4IpeAlc2ZfPStVuP7eCqw==}
+  dsh-dingtalk@0.4.13:
+    resolution: {integrity: sha512-ug2jSD7vqNjvUUEsTBR3asrWF8/KM4OvGjIzOoAlg5jn0588klZC5HZaucERyNztbCm8qzGQ2rPWhi5UW8mffw==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  dsh-email@1.4.2:
-    resolution: {integrity: sha512-0VMEfBm83czNRZt5OsshiTeiHbiIYbkYdd8qa8LP7caXgVU35IUi7JcLwY2XiCW1vCKqIjPelEKLr96awEofeg==}
+  dsh-email@1.5.0:
+    resolution: {integrity: sha512-ba+FhS+jAErk/u5FZEcmA5QlnBS3ArDUIG/xQcYRJdUmFWliXdJUBb6ILUwvE6lYhE6dYRnyG4Dbzh0frBLlsQ==}
     engines: {dsh: '>=0.2.2-rc.1', node: ^22.19.0 || >=24.0.0}
 
-  dsh-ffmpeg@0.7.25:
-    resolution: {integrity: sha512-5BA+g+2XXASeQvJNPxhaGbJLjE+tYqc+lP/dSNczydjhzM1q44yzT8vpjH7+ud7K9Up1NCsHL1cesfeOKgBBkg==}
+  dsh-ffmpeg@0.7.26:
+    resolution: {integrity: sha512-KJ8aE5DOtFyKD5qBR527vdeVV7l9vzKhDVHQxWRfPbIfg6WCodbQSW6DBuLH8MqOtJmcwirCgQW9b/HzukSAZg==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  dsh-flakefinder@0.5.5:
-    resolution: {integrity: sha512-08582mw5ojLmkqGUzShWEDPmiZvHupxGRpuSWajqgxSmRbIho6jaCXgiYs1u/HM9L6Abk/PHZIh2f4MCv2f2Aw==}
+  dsh-flakefinder@0.5.6:
+    resolution: {integrity: sha512-itxGSNDJbq7PRoxzbrko8kmZfjuWIowLBz0jppBEVRRpTQL19+KexpjEt7he7M/GY6jaEc4ouyn+7ESyxCsH0Q==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  dsh-hyperframes@0.15.3:
-    resolution: {integrity: sha512-AlgATOPEsVlSOwGjtujnXJWKHViK8SFec8jXvkY+PtBwN5LdkmjHLTCqgkUf2G9pwjE/GUQ1GW6U7TIJj9khOA==}
+  dsh-hyperframes@0.15.4:
+    resolution: {integrity: sha512-OD95RMuYJjdM7Lu81Qbt0fII3KQnlADfNP0qyz41CXCKd/G3eWpXfJhKpPNzoyc0vXvUasQETNsxHU16ItZFYA==}
     engines: {dsh: '>=0.2.2-rc.1', node: ^22.19.0 || >=24.0.0}
 
-  dsh-minimal-ptc@0.6.27:
-    resolution: {integrity: sha512-UEgFvA09wYa8t9kL95Ztc3hO5mQVbEaLtr23oqLSe8RjMD+b3NxIGFbThkjBpG4Np/wh+0U6QdJVmCCQqHYy1g==}
+  dsh-minimal-ptc@0.6.29:
+    resolution: {integrity: sha512-/znkarcpOhKaBL3Be9s4ObocGPgpQRyfjWbKGztsb7np1P5XyCD8p7PWqJtJRGpM/YfpV00T1GBZ+6SysPt7cA==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  dsh-ppt@1.3.5:
-    resolution: {integrity: sha512-JckRGv9U8HdDWPzT42C8+DTDQUp51hEznHb0TJEE56pWfTaO9Gxr/PLRoXQ0Q00hsYaLQKB7/h9D73q9tTqGgw==}
+  dsh-ppt@1.3.6:
+    resolution: {integrity: sha512-gmwIVyfmJocdW5p2TBOYo45bof4eX6gsGGFAx18qCLJs2H9mCKDsaE6Zvc12vnpMddGGZoxvrHf5PDLgbRO0eQ==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
     peerDependencies:
       '@deepseek-ai/libreoffice-kit': 0.1.5 || 0.2.3 || 0.2.4 || 0.2.5
@@ -339,24 +339,29 @@ packages:
       '@deepseek-ai/libreoffice-kit':
         optional: true
 
-  dsh-remotion@0.14.1:
-    resolution: {integrity: sha512-MA5vvJ90VFt8Lcn5XO8uvoVdhNnOPO2HEzneZvVDsmUA7tM6DJgG46H8ieVCMjTbnrEO8wHu/k/QqC3YdKD7YA==}
+  dsh-remotion@0.14.2:
+    resolution: {integrity: sha512-Di7sWCiUzHDJZ5GX3D+BpUynd5JQ0u7MMFxUDumCWpqsUxUDvzPevIILlPto6GlUuolOWUfNN7qGx7ETBJrddQ==}
     engines: {dsh: '>=0.2.2-rc.1', node: ^22.19.0 || >=24.0.0}
 
-  dsh-rss@0.15.1:
-    resolution: {integrity: sha512-yTzvA3jg1L7AIemDtZ5fHgfKbF3tT4ffOE/8APbV8YvoHlryD560t9L8beP9G4cvl8thYhyLSWdTH8qzKTdTZQ==}
+  dsh-rss@0.15.2:
+    resolution: {integrity: sha512-jr5A6UW0LzeewxRebzuN7l0fCa/vWo2pRNb5ld3aI3dELISK+em2fCZwcBt67Fv03MtodIR6xi13zXeGDJbtWg==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  dsh-slack@0.7.2:
-    resolution: {integrity: sha512-OZJ0YrLhonhoE6UO6BV++0Cfx1/kgnqL3zqOBx+MMl8jSrEHnzr+GM0o6tQuyrs6dvM2v/rOVBCsJVVAoeIpeA==}
+  dsh-slack@0.7.3:
+    resolution: {integrity: sha512-+VBKrzq9sku8ZQyhu0tMoIDgfA7oAWOzGx0LdH7es1Hhni4NIhPONAiyyDOpZ6D5si+YQevLo9zWih3H7IHa0A==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
-  dsh-sql@0.9.7:
-    resolution: {integrity: sha512-jHnuXjVp7iGT+4NIlhsudGPDhPY3q3bOojYIIwzVgEd3ddqPc8yrrDiLemWXfFo01qeaYr2JIoQUhAAjAeuR7w==}
+  dsh-sql@0.10.1:
+    resolution: {integrity: sha512-nEuqwxfIzF0SG3gUuYakx9WkOiYRxTDjw/uRkW1/JZ7TZoEH1nxlBeH61c+YR047sHvjyCQKqaKdv3Bldebssw==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      oracledb: ^6.9.0
+    peerDependenciesMeta:
+      oracledb:
+        optional: true
 
-  dsh-voice@0.12.1:
-    resolution: {integrity: sha512-HrVdK6rnpv+CnSewhmLAJbnKveWhSeaIfxg2NLqfQT4pxcXaRI7hJBpotSfAca0EPVUel/S5q7EjGZOA/XfCQg==}
+  dsh-voice@0.12.2:
+    resolution: {integrity: sha512-5/ewtmv9q0TuV9jOiX9bO9u3GwXDioMs2ZdtGfW/dOcSUehgzgrLY8glLtE7nOlL/YPynHSeHPcGilfoB2fivw==}
     engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
   encoding-japanese@2.4.0:
@@ -892,15 +897,15 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@stardustlc/dsh-docker@0.5.27':
+  '@stardustlc/dsh-docker@0.5.28':
     dependencies:
-      '@stardustlc/dsh-updates': 0.2.13
+      '@stardustlc/dsh-updates': 0.2.14
 
-  '@stardustlc/dsh-dream@0.20.3':
+  '@stardustlc/dsh-dream@0.20.4':
     dependencies:
-      '@stardustlc/dsh-updates': 0.2.13
+      '@stardustlc/dsh-updates': 0.2.14
 
-  '@stardustlc/dsh-updates@0.2.13':
+  '@stardustlc/dsh-updates@0.2.14':
     dependencies:
       acorn: 8.15.0
       proper-lockfile: 4.1.2
@@ -981,10 +986,10 @@ snapshots:
       domelementtype: 3.0.0
       domhandler: 6.0.1
 
-  dsh-calendar@0.22.1:
+  dsh-calendar@0.22.2:
     dependencies:
       '@deepseek-ai/schemastery': 3.18.3
-      '@stardustlc/dsh-updates': 0.2.13
+      '@stardustlc/dsh-updates': 0.2.14
       ical.js: 2.2.1
       schemastery: 3.18.0
       timezones-ical-library: 2.3.2
@@ -994,37 +999,37 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  dsh-cite@0.15.1:
+  dsh-cite@0.15.2:
     dependencies:
       '@citation-js/core': 0.9.0
       '@citation-js/plugin-bibtex': 0.9.0(@citation-js/core@0.9.0)
-      '@stardustlc/dsh-updates': 0.2.13
+      '@stardustlc/dsh-updates': 0.2.14
       proper-lockfile: 4.1.2
 
-  dsh-code-security@0.10.7:
+  dsh-code-security@0.10.8:
     dependencies:
       '@babel/parser': 7.29.9
       '@babel/traverse': 7.29.10
       '@babel/types': 7.29.8
-      '@stardustlc/dsh-updates': 0.2.13
+      '@stardustlc/dsh-updates': 0.2.14
       proper-lockfile: 4.1.2
       smol-toml: 1.9.1
     transitivePeerDependencies:
       - supports-color
 
-  dsh-codex-port@0.4.27:
+  dsh-codex-port@0.4.28:
     dependencies:
-      '@stardustlc/dsh-updates': 0.2.13
+      '@stardustlc/dsh-updates': 0.2.14
       yaml: 2.9.1
 
-  dsh-dingtalk@0.4.12:
+  dsh-dingtalk@0.4.13:
     dependencies:
-      '@stardustlc/dsh-updates': 0.2.13
+      '@stardustlc/dsh-updates': 0.2.14
 
-  dsh-email@1.4.2:
+  dsh-email@1.5.0:
     dependencies:
       '@deepseek-ai/schemastery': 3.18.3
-      '@stardustlc/dsh-updates': 0.2.13
+      '@stardustlc/dsh-updates': 0.2.14
       html-to-text: 10.0.1
       htmlparser2: 12.0.0
       imapflow: 2.2.1
@@ -1037,72 +1042,72 @@ snapshots:
       socks: 2.8.11
       yaml: 2.9.1
 
-  dsh-ffmpeg@0.7.25:
+  dsh-ffmpeg@0.7.26:
     dependencies:
-      '@stardustlc/dsh-updates': 0.2.13
+      '@stardustlc/dsh-updates': 0.2.14
 
-  dsh-flakefinder@0.5.5:
+  dsh-flakefinder@0.5.6:
     dependencies:
-      '@stardustlc/dsh-updates': 0.2.13
+      '@stardustlc/dsh-updates': 0.2.14
       proper-lockfile: 4.1.2
 
-  dsh-hyperframes@0.15.3:
+  dsh-hyperframes@0.15.4:
     dependencies:
-      '@stardustlc/dsh-updates': 0.2.13
+      '@stardustlc/dsh-updates': 0.2.14
       fflate: 0.8.3
       proper-lockfile: 4.1.2
       yaml: 2.9.1
 
-  dsh-minimal-ptc@0.6.27:
+  dsh-minimal-ptc@0.6.29:
     dependencies:
-      '@stardustlc/dsh-updates': 0.2.13
+      '@stardustlc/dsh-updates': 0.2.14
 
-  dsh-ppt@1.3.5:
+  dsh-ppt@1.3.6:
     dependencies:
       '@office-kit/pptx': 0.21.0
-      '@stardustlc/dsh-updates': 0.2.13
+      '@stardustlc/dsh-updates': 0.2.14
       csv-parse: 6.1.0
       fflate: 0.8.3
       jsep: 1.4.0
       latex-utensils: 7.0.0
       zod: 4.6.6
 
-  dsh-remotion@0.14.1:
+  dsh-remotion@0.14.2:
     dependencies:
-      '@stardustlc/dsh-updates': 0.2.13
+      '@stardustlc/dsh-updates': 0.2.14
       fflate: 0.8.3
       proper-lockfile: 4.1.2
       yaml: 2.9.1
 
-  dsh-rss@0.15.1:
+  dsh-rss@0.15.2:
     dependencies:
       '@deepseek-ai/schemastery': 3.18.3
-      '@stardustlc/dsh-updates': 0.2.13
+      '@stardustlc/dsh-updates': 0.2.14
       fast-xml-parser: 5.11.1
       schemastery: 3.18.0
       socks: 2.8.11
       undici: 8.12.1
       yaml: 2.9.1
 
-  dsh-slack@0.7.2:
+  dsh-slack@0.7.3:
     dependencies:
       '@slack/socket-mode': 3.1.0(undici@8.12.1)
       '@slack/web-api': 8.2.0
-      '@stardustlc/dsh-updates': 0.2.13
+      '@stardustlc/dsh-updates': 0.2.14
       undici: 8.12.1
 
-  dsh-sql@0.9.7(@types/node@26.5.1):
+  dsh-sql@0.10.1(@types/node@26.5.1):
     dependencies:
-      '@stardustlc/dsh-updates': 0.2.13
+      '@stardustlc/dsh-updates': 0.2.14
       mysql2: 3.24.4(@types/node@26.5.1)
       pg: 8.23.0
     transitivePeerDependencies:
       - '@types/node'
       - pg-native
 
-  dsh-voice@0.12.1:
+  dsh-voice@0.12.2:
     dependencies:
-      '@stardustlc/dsh-updates': 0.2.13
+      '@stardustlc/dsh-updates': 0.2.14
       https-proxy-agent: 9.1.0
       undici: 8.12.1
       ws: 8.21.3

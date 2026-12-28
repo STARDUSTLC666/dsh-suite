@@ -136,3 +136,28 @@ test('sync-workbench-ui.mjs 默认只读校验 updates ui-kit 并拒绝覆盖 v3
   assert.notEqual(refuseRun.status, 0)
   assert.match(refuseRun.stderr, /Refusing --plugins/)
 })
+
+test('PTC selects one host presentation and loads workflow and Ralph only on compatible hosts', () => {
+  const schema = DEFAULT_SCHEMA.extend([new Type('tag:yaml.org,2002:js', { kind: 'scalar', construct: value => ({ expression: value }) })])
+  const preset = yamlLoad(readFileSync(join(root, 'ptc-minimal.patch.yml'), 'utf8'), { schema })[0].insert[0].config.plugins
+  const rows = [...preset, ...preset.find(row => row.id === 'delegation').config]
+  const cases = [
+    [{}, 'dsh-agent-tool-presentation', true],
+    [{ setExecutor() {} }, 'dsh-tool-executor-ptc', true],
+    [{ setRoot() {}, registered() {} }, 'dsh-tool-registry-ptc', true],
+    [{ setRoot() {}, getRegistration() {} }, 'dsh-tool-registry-ptc', false],
+    [{ setRoot() {}, setExecutor() {}, getRegistration() {} }, 'dsh-tool-registry-ptc', false],
+  ]
+  for (const [tools, presentation, hasWorkflow] of cases) {
+    const ctx = { get: key => key === 'tools' ? tools : undefined }
+    const active = rows.filter(row => {
+      if (row.disabled?.expression) return !new Function('ctx', 'return (' + row.disabled.expression + ')')(ctx)
+      return row.disabled !== true
+    })
+    const presenters = active.filter(row => ['tool-presentation', 'tool-executor-ptc', 'tool-registry-ptc'].includes(row.id))
+    assert.deepEqual(presenters.map(row => row.name), ['@deepseek-ai/' + presentation])
+    for (const id of ['workflow-ptc', 'tool-ralph']) assert.equal(active.some(row => row.id === id), hasWorkflow, id)
+    assert.equal(active.some(row => row.id === 'tool-workflow'), false)
+    assert.ok(active.some(row => row.id === 'tool-subagent'))
+  }
+})

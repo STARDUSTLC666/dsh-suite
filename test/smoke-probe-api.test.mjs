@@ -8,7 +8,7 @@ const match = /writeFileSync\(join\(probeDir, 'index\.mjs'\), `([\s\S]*?)\n`\)/.
 assert.ok(match, 'Smoke entry must emit its real probe module')
 const source = match[1].replace(/^import .*\n/gm, '').replace(/^export /gm, '')
 
-async function runProbe(reply, withPpt = false, registryApi = false) {
+async function runProbe(reply, withPpt = false, registryApi = false, sdkText) {
   const scoped = []
   const session = { append(type, data, opts) {
     assert.equal(type, 'user/message')
@@ -64,7 +64,7 @@ async function runProbe(reply, withPpt = false, registryApi = false) {
     } : { resolve: () => 'base' }
     context.ctx.systemPrompt.assemble = async ({ scope, toolStep }) => {
       assert.equal(scope, toolStep.agent)
-      return { tools: toolStep.declarations, sections: [{ text: 'declare const tools: ' + names.concat(scoped).join(' ') }] }
+      return { tools: toolStep.declarations, sections: [{ text: sdkText ?? 'declare const tools: ' + names.concat(scoped).join(' ') }] }
     }
   }
   runInNewContext(source + '\napply(ctx, {report:"probe.json"})', context)
@@ -107,4 +107,15 @@ test('DSH 0.3 captures the PTC model step separately from its session bindings',
   assert.deepEqual(report.presetRuntime.registeredTools, ['hyperframes_health', 'ppt_themes', 'remotion_health'])
   assert.equal(report.presetRuntime.sdkPresent, true)
   assert.deepEqual(report.presetRuntime.sdkMissingTools, [])
+})
+
+test('DSH 0.4 requires a callable signature for every PTC binding, including scoped tools', async () => {
+  const reply = call => ({ results: [{ callId: call.id, result: { isError: false, value: { ok: true } } }] })
+  const globals = 'tools.hyperframes_health: (args: {}) => Promise<{}>\ntools.remotion_health: (args: {}) => Promise<{}>'
+  const partial = await runProbe(reply, true, true, globals + '\nUse ppt_themes here')
+  assert.equal(partial.report.presetRuntime.sdkPresent, true)
+  assert.deepEqual(partial.report.presetRuntime.sdkMissingTools, ['ppt_themes'])
+  const complete = await runProbe(reply, true, true, globals + '\ntools.ppt_themes: (args: {}) => Promise<{}>')
+  assert.equal(complete.report.presetRuntime.sdkPresent, true)
+  assert.deepEqual(complete.report.presetRuntime.sdkMissingTools, [])
 })
