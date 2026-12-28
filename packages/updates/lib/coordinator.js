@@ -29,8 +29,12 @@ export class UpdateCoordinator {
     if (cache) { this.checkedAt = cache.checkedAt; this.rows = cache.rows.filter(row => typeof row?.name === 'string' && Object.hasOwn(PACKAGES, row.name)); this.automaticAttempts = Object.fromEntries(Object.entries(cache.automaticAttempts ?? {}).filter(([name, version]) => Object.hasOwn(PACKAGES, name) && semver.valid(version))) }
     this.initialized = true
   }
+  // Older managers ignore names, so retain local filtering in both paths.
+  async getBundle(name) {
+    return (await this.manager.listBundles({ names: [name] })).find(bundle => bundle.name === name)
+  }
   async current() {
-    const bundles = targets(await this.manager.listBundles())
+    const bundles = targets(await this.manager.listBundles({ names: Object.keys(PACKAGES) }))
     this.rows = bundles.map(row => {
       const old = this.rows.find(item => item.name === row.name)
       const keep = old && (old.version === row.version || old.release?.version === row.version)
@@ -313,7 +317,7 @@ export class UpdateCoordinator {
           job.reason = result.pendingBuilds?.length ? 'build-blocked' : 'version-mismatch'
           return
         }
-        const installed = (await this.manager.listBundles()).find(bundle => bundle.name === row.name)
+        const installed = await this.getBundle(row.name)
         if (!installed?.installed || installed.version !== job.to || installed.enabled !== row.enabled || installed.error) {
           job.state = 'unknown'
           job.reason = 'version-unconfirmed'
@@ -322,7 +326,7 @@ export class UpdateCoordinator {
         job.state = result.application === 'restart-required' ? 'restart-required' : 'complete'
         if (result.application === 'restart-required') this.pendingRestart = true
       } else if (outcome.restore && successful(outcome.restore)) {
-        const installed = (await this.manager.listBundles()).find(bundle => bundle.name === row.name)
+        const installed = await this.getBundle(row.name)
         if (!installed?.installed || installed.version !== job.from || installed.enabled !== row.enabled || installed.error) {
           job.state = 'restore-failed'
           job.reason = 'version-unconfirmed'

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.14 (2026-12-28)
+
+- Limit status polls and background checks to managed package names, including Suite. Verify installs and restores by package name. Older hosts that ignore the filter still use the same local checks. [#3](https://github.com/STARDUSTLC666/dsh-suite/issues/3)
+- Migrate existing update coordinators to host revision 9 after active work settles.
+
 ## 0.2.13 (2026-12-26)
 
 - Use the Cordis 4.2 root symbol in the host and browser so update registration no longer requests an undeclared service on DSH 0.3. Keep support for the Cordis 4.1 root property.

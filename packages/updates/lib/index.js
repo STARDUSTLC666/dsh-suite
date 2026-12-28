@@ -11,7 +11,7 @@ import { PACKAGES, SUITE } from './policy.js'
 export const VERSION = '0.1.0'
 export const ROUTE = '/api/stardustlc/plugin-updates'
 const POOL = Symbol.for('stardustlc.plugin-updates.host.v1')
-const HOST_REVISION = 8
+const HOST_REVISION = 9
 function roots() { return globalThis[POOL] ??= new WeakMap() }
 const get = (ctx, name) => { try { return ctx.get?.(name) } catch { return undefined } }
 const response = (value, status = 200) => new Response(JSON.stringify(value), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } })
@@ -96,7 +96,7 @@ function createCoordinator(root, profile, refs = new Map(), inherited) {
       if (typeof boot.getDshRuntimeVersion !== 'function') return
       const store = new UpdateStore(profile.dir), registry = new UpdateRegistry()
       const installer = new NativeInstaller(manager, {
-        getBundle: async name => (await manager.listBundles()).find(bundle => bundle.name === name),
+        getBundle: name => engine.getBundle(name),
         canProceed: () => engine.ensureIdle({ automatic: engine.job?.mode === 'automatic' }),
       })
       const engine = new UpdateCoordinator({ manager, store, registry, installer, activity: async () => hostActivity(owner), runtimeVersion: boot.getDshRuntimeVersion(), autoReady: rows => {

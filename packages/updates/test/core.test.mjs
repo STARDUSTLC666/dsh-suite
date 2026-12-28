@@ -32,6 +32,44 @@ async function fixture(t, { bundles = [bundle()], busy = false } = {}) {
 }
 async function optIn(f) { return f.coordinator.changePreferences({ name: 'dsh-cite', revision: (await f.store.read()).value.revision, changes: { autoInstall: true }, consent: 'enable-idle-patch-updates' }) }
 
+test('snapshot and idle tick request only managed packages and reflect live Suite changes', async t => {
+  const f = await fixture(t, { bundles: [bundle('unrelated'), bundle(SUITE), bundle()] })
+  const queries = [], managed = Object.keys(PACKAGES)
+  f.coordinator.manager.listBundles = async ({ names } = {}) => {
+    queries.push(names)
+    return f.state.bundles.filter(row => !names || names.includes(row.name))
+  }
+  await f.coordinator.changePreferences({ name: SUITE, revision: 0, changes: { checkEnabled: false } })
+  queries.length = 0
+  const snapshot = await f.coordinator.snapshot()
+  assert.deepEqual(snapshot.rows.map(row => [row.name, row.bundledBy]), [[SUITE, null], ['dsh-cite', SUITE]])
+  await f.coordinator.tick()
+  assert.deepEqual(queries, [managed, managed])
+  assert.equal(f.coordinator.checkedAt, 0)
+  f.state.bundles[1].enabled = false
+  assert.equal((await f.coordinator.snapshot()).rows[1].bundledBy, null)
+  f.state.bundles.splice(1, 1)
+  assert.deepEqual((await f.coordinator.snapshot()).rows.map(row => row.name), ['dsh-cite'])
+})
+
+test('install and restore verify only the affected package even if an older manager returns every bundle', async t => {
+  for (const restore of [false, true]) {
+    const f = await fixture(t, { bundles: [bundle('unrelated', { version: '9.9.9' }), bundle()] })
+    await f.coordinator.check(true)
+    const queries = []
+    f.coordinator.manager.listBundles = async options => {
+      queries.push(options?.names)
+      return f.state.bundles
+    }
+    if (restore) f.installer.install = async () => ({ result: { application: 'failed' }, restore: { application: 'applied' } })
+    await f.coordinator.start({ name: 'dsh-cite', version: '0.6.2' })
+    await f.coordinator.jobPromise
+    assert.equal(f.coordinator.job.state, restore ? 'restored' : 'complete')
+    assert.deepEqual(queries, [Object.keys(PACKAGES), ['dsh-cite'], Object.keys(PACKAGES)])
+    assert.deepEqual(f.coordinator.rows.map(row => row.name), ['dsh-cite'])
+  }
+})
+
 test('each plugin has independent defaults, consent, checks, deferral and ignored versions', async t => {
   const f = await fixture(t, { bundles: [bundle(), bundle('dsh-ppt')] })
   await f.coordinator.check(true)
