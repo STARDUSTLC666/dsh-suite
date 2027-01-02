@@ -1,5 +1,12 @@
 # 更新记录
 
+## 0.17.3 (2027-01-02)
+
+- 套件内的[邮件插件升级至 1.7.0](https://github.com/STARDUSTLC666/dsh-email/releases/tag/v1.7.0)。添加账号时，单位自建邮箱选 Exchange（EWS），微软国际公有云的工作或学校邮箱选 Microsoft 365（Graph）。Graph 默认只读，修改或发信需重新授权。已有账号和草稿无需迁移。其他 17 个组件的版本不变。
+- Exchange 目前已通过模拟邮箱测试，欢迎使用获授权的测试账号，在 [dsh-email #73](https://github.com/STARDUSTLC666/dsh-email/issues/73) 反馈版本、操作步骤和脱敏错误码。请勿公开账号、凭据、内部地址、原始日志或邮件内容。
+- Email 1.7.0 adds on-premises Exchange (EWS) and Microsoft 365 (Graph) for work or school mailboxes. Graph starts read-only. Existing accounts and drafts need no migration. The other 17 components are unchanged.
+- Exchange testing has used simulated mailboxes. Please share steps and redacted error codes from authorized test accounts in [dsh-email #73](https://github.com/STARDUSTLC666/dsh-email/issues/73).
+
 ## 0.17.2 (2027-01-02)
 
 - 邮件 [1.6.0](https://github.com/STARDUSTLC666/dsh-email/releases/tag/v1.6.0) 支持在回复草稿中预览和采用 AI 润色建议，保留引用原文。修复定时邮件获批后无法读取工作区附件的问题。
