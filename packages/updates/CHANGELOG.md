@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.15 (2027-01-02)
+
+- Update semver to 7.8.6 for release range checks (GHSA-rfgr-cjwv-66j6). No settings or API changes.
+
 ## 0.2.14 (2026-12-28)
 
 - Limit status polls and background checks to managed package names, including Suite. Verify installs and restores by package name. Older hosts that ignore the filter still use the same local checks. [#3](https://github.com/STARDUSTLC666/dsh-suite/issues/3)

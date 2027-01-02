@@ -1,6 +1,6 @@
 {
   "name": "@stardustlc/dsh-updates",
-  "version": "0.2.14",
+  "version": "0.2.15",
   "description": "Shared opt-in update checks and native DSH plugin update controls for STARDUSTLC plugins.",
   "type": "module",
   "main": "lib/index.js",
@@ -28,7 +28,7 @@
   "dependencies": {
     "acorn": "8.15.0",
     "proper-lockfile": "4.1.2",
-    "semver": "7.8.5"
+    "semver": "7.8.6"
   },
   "license": "MIT",
   "publishConfig": {
