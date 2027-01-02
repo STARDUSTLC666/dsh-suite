@@ -187,3 +187,26 @@ test('DSH 0.3 PTC routes through the scoped registration and respects unavailabl
   h.close()
   assert.ok(!ptc.denied('calendar_list') && ptc.denied('email_send'))
 })
+
+test('natural requests and full-width names select only relevant Suite tools', () => {
+  for (const [prompt, ...ids] of [
+    ['下周哪天有空，帮我约个会', 'calendar'],
+    ['把这篇论文转成 GB/T 7714', 'cite'], ['按 APA 格式引用', 'cite'],
+    ['导出 Codex 技能清单', 'codex'], ['Ding Talk 通知', 'dingtalk'],
+    ['看看本地镜像', 'docker'], ['查项目记忆和经验记录', 'dream'],
+    ['MP4 转成 GIF，另提取音频', 'ffmpeg'], ['测试时好时坏', 'flaky'],
+    ['remotion和hyperframe', 'remotion', 'hyperframes'],
+    ['Ｒｅｍｏｔｉｏｎ + ＨｙｐｅｒＦｒａｍｅｓ', 'remotion', 'hyperframes'],
+    ['用 React 做个视频', 'remotion'], ['跑一次依赖安全检查', 'secure'],
+    ['去 Ｓｌａｃｋ 看看', 'slack'], ['看看表结构', 'sql'], ['用 Oracle 查询', 'sql'],
+    ['把录音转成文字', 'voice'], ['读出最近订阅的文章', 'rss', 'voice'],
+    ['ＲＳＳ＿ＬＩＳＴ', 'rss'],
+  ]) assert.deepEqual(fromMessage(user(prompt)).sort(), ids.sort(), prompt)
+  for (const prompt of ['取消会员订阅', '帮我做个视频', '普通聊天', '想要一张 GIF 图片',
+    '帮我写个 React 组件', '今天有空吗', 'ＲＳＳ＿ＬＩＳＴ＿ＭＯＲＥ', 'Oracle 文档', 'hyperframework']) {
+    assert.deepEqual(fromMessage(user(prompt)), [], prompt)
+  }
+  for (const kind of ['plugin', 'webhook', 'tool', 'agent-message']) {
+    assert.deepEqual(fromMessage(user('ＲＳＳ＿ＬＩＳＴ 表结构 HyperFrame', kind)), [])
+  }
+})

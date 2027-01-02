@@ -1,5 +1,13 @@
 # 更新记录
 
+## 0.17.4 (2027-01-02)
+
+- 说“读出最近订阅的文章”时，第一步就能看到 RSS 和语音工具。支持 HyperFrame 单数写法、全角英文和更多常用表达。继续沿用当前会话的工具范围和审批规则。
+- [PPT 1.3.7](https://github.com/STARDUSTLC666/dsh-ppt/releases/tag/v1.3.7) 的全选仅作用于当前搜索结果。[Remotion 0.15.1](https://github.com/STARDUSTLC666/dsh-remotion/releases/tag/v0.15.1) 与 [HyperFrames 0.15.6](https://github.com/STARDUSTLC666/dsh-hyperframes/releases/tag/v0.15.6) 在移动归档前核对选定的工程和版本，保留其他工程。
+- [RSS 0.15.3](https://github.com/STARDUSTLC666/dsh-rss/releases/tag/v0.15.3) 支持跨名称、分类、语言组合查找。[语音 0.12.3](https://github.com/STARDUSTLC666/dsh-voice/releases/tag/v0.12.3) 可同时按发音人、性别和场景搜索。其余 13 个组件版本不变。
+- On-demand tools now recognize common requests, the singular HyperFrame spelling and full-width names on the first step. Session scope and approvals are unchanged.
+- PPT selects visible matches only. Remotion and HyperFrames check the reviewed archive list before moving projects. RSS and Voice accept multi-field searches. The other 13 components keep their previous versions.
+
 ## 0.17.3 (2027-01-02)
 
 - 套件内的[邮件插件升级至 1.7.0](https://github.com/STARDUSTLC666/dsh-email/releases/tag/v1.7.0)。添加账号时，单位自建邮箱选 Exchange（EWS），微软国际公有云的工作或学校邮箱选 Microsoft 365（Graph）。Graph 默认只读，修改或发信需重新授权。已有账号和草稿无需迁移。其他 17 个组件的版本不变。

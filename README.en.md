@@ -54,7 +54,9 @@ For the web profile, replace `desktop` with `web`. Restart DSH after installatio
 4. Launch a task from a sidebar workbench or chat tools and verify the actual output.
 5. Check updates from the footer of any component page; Suite updates as a single bundle and hot-reloads in place when supported.
 
-### On-demand tools (development build)
+### On-demand tools
+
+Try “Remotion and HyperFrame” to make both video toolsets available, or “RSS and voice” for feeds and speech. Full-width English names and tool identifiers are supported.
 
 A request like “check mail and calendar” exposes those tools in the current step. For other requests the model can call `suite_use({ groups: ['email', 'calendar'] })` and continue in the next step. Workbenches, background services and approval rules stay in place. [Details and opt-out](docs/USAGE.en.md#on-demand-tools).
 

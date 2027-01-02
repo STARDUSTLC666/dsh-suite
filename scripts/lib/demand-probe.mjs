@@ -115,6 +115,16 @@ async function exercise(ctx, config, report) {
     const [restored] = await chat(resumed.agent, '接着刚才的任务')
     assert.deepEqual(restored.names, mail.names)
     report.summary.resumed = true
+    // Validate what the very first model step actually sees, before any suite_use call.
+    const [video] = await chat(await create(), 'Ｒｅｍｏｔｉｏｎ 和 HyperFrame')
+    assert.ok(video.names.includes('hyperframes_project') && video.names.includes('remotion_project'))
+    assert.ok(!video.names.includes('ffmpeg_probe') && !video.names.includes('email_list'))
+    const [reader] = await chat(await create(), '读出最近订阅的文章')
+    assert.ok(reader.names.includes('rss_list') && reader.names.includes('voice_tts'))
+    assert.ok(!reader.names.includes('remotion_project') && !reader.names.includes('email_list'))
+    const [ordinary] = await chat(await create(), '帮我写个 React 组件')
+    assert.deepEqual(ordinary.names, plain.names)
+    report.summary.firstStepRouting = true
     const b = await create()
     const [fresh, plus, done] = await chat(b, '看看测试样本', { name: 'suite_use', args: { groups: ['ffmpeg'] } },
       { name: 'ffmpeg_probe', args: { input: 'sample.mp4' } })
