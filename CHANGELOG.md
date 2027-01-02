@@ -1,5 +1,12 @@
 # 更新记录
 
+## 0.17.2 (2027-01-02)
+
+- 邮件 [1.6.0](https://github.com/STARDUSTLC666/dsh-email/releases/tag/v1.6.0) 支持在回复草稿中预览和采用 AI 润色建议，保留引用原文。修复定时邮件获批后无法读取工作区附件的问题。
+- SQL [0.10.2](https://github.com/STARDUSTLC666/dsh-sql/releases/tag/v0.10.2) 加快长查询的只读检查和批量写入审批摘要生成。代码安全 [0.11.1](https://github.com/STARDUSTLC666/dsh-code-security/releases/tag/v0.11.1) 新增俄语工作台、诊断和工具说明。
+- Email 1.6.0 previews suggested edits to reply drafts, preserves quoted text and fixes access to approved workspace attachments in scheduled messages.
+- SQL 0.10.2 speeds up read checks and approval summaries for large statements. Code Security 0.11.1 adds Russian translations for the workbench, diagnostics and tool descriptions. The other 15 component versions are unchanged.
+
 ## 0.17.1 (2026-12-29)
 
 - 固定使用 dsh-hyperframes 0.15.5 与 dsh-remotion 0.15.0。两个视频工作台共用工程修订检查、下载校验和任务取消逻辑，安装与渲染环境仍然独立。
